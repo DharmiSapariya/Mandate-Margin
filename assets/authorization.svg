@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 428" width="1020" height="428" role="img" aria-labelledby="title desc">
+  <title id="title">Three records behind one bill payment</title>
+  <desc id="desc">The bank checks the signed grant, independent customer instruction and current bill. All three must support the same exact payment before an approval can reach the protected writer.</desc>
+  <defs>
+    <style>.small{font:600 15px Arial,sans-serif;letter-spacing:1.3px;fill:#256057}.head{font:700 28px Georgia,serif;fill:#152e2c}.body{font:19px Arial,sans-serif;fill:#274a44}.cap{font:600 16px Arial,sans-serif;fill:#f6edcf}.line{fill:none;stroke:#57736b;stroke-width:2}</style>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8" fill="#57736b"/></marker>
+  </defs>
+  <rect width="1020" height="428" rx="12" fill="#f5f1e6"/>
+  <text x="34" y="46" class="small">THE BANK’S EVIDENCE</text>
+  <path d="M34 62H986" stroke="#a9b7a7"/>
+  <g transform="translate(34 82)"><rect width="300" height="166" rx="4" fill="#fffdf6" stroke="#c7cfc0"/><path d="M0 0h300" stroke="#226359" stroke-width="5"/><text x="18" y="35" class="small">BANK ISSUER</text><text x="18" y="75" class="head">Signed grant</text><text x="18" y="112" class="body">Cedar may pay Electric Co</text><text x="18" y="139" class="body">up to INR 2,500.</text></g>
+  <g transform="translate(360 82)"><rect width="300" height="166" rx="4" fill="#fffdf6" stroke="#c7cfc0"/><path d="M0 0h300" stroke="#a55c32" stroke-width="5"/><text x="18" y="35" class="small">CUSTOMER DESK</text><text x="18" y="75" class="head">Active instruction</text><text x="18" y="112" class="body">The customer selected</text><text x="18" y="139" class="body">service account A.</text></g>
+  <g transform="translate(686 82)"><rect width="300" height="166" rx="4" fill="#fffdf6" stroke="#c7cfc0"/><path d="M0 0h300" stroke="#226359" stroke-width="5"/><text x="18" y="35" class="small">BILL REGISTRY</text><text x="18" y="75" class="head">Current obligation</text><text x="18" y="112" class="body">The November bill for A</text><text x="18" y="139" class="body">is payable at INR 1,850.</text></g>
+  <path d="M184 248v32h326M836 248v32H510M510 248v59" class="line" marker-end="url(#tip)"/>
+  <rect x="171" y="316" width="678" height="77" rx="4" fill="#194c46"/>
+  <text x="510" y="348" text-anchor="middle" style="font:700 24px Georgia,serif;fill:#fffcef">Check the exact payment again at posting</text>
+  <text x="510" y="376" text-anchor="middle" class="cap">One current bill, one unused approval, one receipt</text>
+</svg>

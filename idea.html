@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>KYA Gateway · Mandate Lab</title>
+  <style>
+    :root{--paper:#f8f5eb;--white:#fffdf7;--ink:#173c36;--dim:#426057;--rule:#c7cbbb;--green:#1c6353;--green-soft:#e7f0e5;--clay:#874726;--warm:#f5e8d7;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{background:var(--paper);color:var(--ink);scroll-padding:18px}
+    body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.62}
+    a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+    a:hover{color:var(--clay)}
+    :focus-visible{outline:3px solid #9d4d25;outline-offset:4px}
+    .wrap{max-width:1168px;margin:0 auto;padding:0 40px}
+    .skip{position:absolute;left:-9999px;top:4px;background:var(--white);z-index:2}.skip:focus{left:12px}
+    header{background:var(--ink);color:var(--paper)}
+    header .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header strong{font-family:var(--serif);font-size:23px}
+    nav{display:flex;flex-wrap:wrap;gap:24px}nav a{color:#fcf5dd;font-size:14px}nav a:hover{color:white}
+    main{display:block}.hero{padding-top:clamp(32px,5vw,72px);padding-bottom:36px}
+    .hero-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(20px,3.8vw,52px);align-items:center}
+    h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.15}
+    h1{font-size:clamp(46px,6.1vw,82px);font-weight:normal;letter-spacing:-.055em;margin:8px 0 18px}
+    h2{font-size:clamp(30px,3.7vw,47px);font-weight:normal;letter-spacing:-.035em}
+    h3{font-size:24px;font-weight:normal}.kicker{font-size:12px;letter-spacing:.10em;color:var(--green);font-weight:720;text-transform:uppercase}
+    .lead{font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--ink);max-width:32em}
+    figure img{display:block;width:100%;height:auto}.hero img{border-radius:3px}.hero figcaption,.caption{font-size:13px;color:var(--dim);margin-top:8px}
+    section.chapter{padding:38px 0 46px;border-top:1px solid var(--rule)}
+    .intro{font-size:clamp(17px,1.8vw,20px);max-width:815px;margin:14px 0 24px}
+    .pick{border:0;padding:0;margin:0;min-inline-size:0}.pick legend{font-size:14px;font-weight:700;margin:0 0 12px;padding:0}
+    .pick>input{position:absolute;opacity:0;width:1px;height:1px}
+    .pick>label{display:inline-flex;align-items:center;margin:0 6px 10px 0;min-height:43px;border:1px solid #9eab98;border-radius:3px;background:var(--white);padding:7px 14px;font-size:15px;cursor:pointer}
+    .pick>input:checked+label{background:var(--green);border-color:var(--green);color:#fffdf2}
+    .pick>input:focus-visible+label{outline:3px solid #9d4d25;outline-offset:3px}
+    .panels{margin-top:8px}.case{display:none;border:1px solid var(--rule);border-left:5px solid var(--green);border-radius:3px;background:var(--white);padding:24px clamp(14px,3vw,34px)}
+    #c1:checked~.panels #case1,#c2:checked~.panels #case2,#c3:checked~.panels #case3,#c4:checked~.panels #case4{display:block}
+    .facts{display:flex;flex-wrap:wrap;gap:10px 25px;margin:12px 0 16px;padding:0;color:var(--dim);font-size:14px}
+    .facts span{display:inline-block}.facts b{color:var(--ink)}
+    .case>p{max-width:774px}.case details{margin-top:17px;padding-top:11px;border-top:1px solid var(--rule)}
+    summary{cursor:pointer;color:var(--green);font-weight:680;min-height:38px;padding:5px 0}
+    details p{max-width:775px;margin:10px 0 8px}.answer{font-weight:740;color:var(--clay)}
+    .flow-fig{margin:22px 0 18px}.narrative-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+    .narrative-grid p{color:var(--dim);margin-top:7px}.quote{padding:16px 22px;background:var(--warm);border-left:3px solid #b87847;margin:20px 0 0;font-size:18px}
+    .history{margin-top:22px}.study-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0 20px}
+    .study-grid article{border-top:3px solid var(--green);padding:14px 16px 17px;background:var(--white);border-radius:2px}.study-grid strong{font:normal 34px var(--serif);color:var(--ink);display:block;margin-bottom:6px}.study-grid p{font-size:15px;color:var(--dim)}
+    .more{border-top:1px solid var(--rule);padding:9px 0 4px}.more p{font-size:16px}
+    footer{background:#eaece1;padding:24px 0 32px;color:var(--dim);font-size:14px}footer .wrap{display:flex;gap:15px 32px;justify-content:space-between;flex-wrap:wrap}
+    @media(max-width:760px){.wrap{padding:0 20px}.hero-grid,.narrative-grid{grid-template-columns:1fr;gap:16px}.hero{padding-bottom:25px}.hero figure{margin-top:6px}.study-grid{grid-template-columns:1fr}.study-grid article{padding:10px 15px}.study-grid strong{font-size:28px}nav{gap:12px}header .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}section.chapter{padding:27px 0 34px}}
+    @media(max-width:420px){.wrap{padding:0 15px}header strong{font-size:20px}nav a{font-size:13px}.pick>label{padding:6px 9px;margin-right:3px;font-size:14px}.facts{gap:5px 12px}}
+    @media print{header,footer,.skip,.pick>input,.pick>label,.pick legend{display:none}.wrap{max-width:none;padding:0}.case{display:block!important;margin:7px 0;break-inside:avoid}.hero{padding:0 0 12px}.hero-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:42px}section.chapter{padding:16px 0}.study-grid{grid-template-columns:repeat(3,1fr)}.case details::details-content,.more::details-content{display:block;content-visibility:visible}.flow-fig,.history{break-inside:avoid}body{font-size:12px}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the idea</a>
+  <header><div class="wrap"><strong>Mandate Lab</strong><nav aria-label="Reading sections"><a href="#cases">Cases</a><a href="#bank">Bank checks</a><a href="#research">Research</a><a href="#study">Evaluation</a></nav></div></header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-grid"><div><p class="kicker">Perfios × Techfest · Know Your Agent</p><h1 id="title">KYA Gateway</h1><p class="lead">A customer has two electricity bills for ₹1,850. How does a bank know which one their AI assistant was authorized to pay?</p></div>
+      <figure><img src="assets/metered-homes.png" width="1902" height="827" alt="Two neighboring homes have separate meters on a shared electricity line, in a dark teal and amber print."><figcaption>Both service accounts belong to the same customer and use the same biller.</figcaption></figure></div>
+    </section>
+    <section class="chapter" id="cases" aria-labelledby="case-title">
+      <h2 id="case-title">Would you let the payment through?</h2>
+      <p class="intro">The bank sees a valid grant, the same electricity company and an amount below the ₹2,500 cap. Choose a case, make your call, then reveal the proposed bank decision.</p>
+      <fieldset class="pick"><legend>Choose a payment case</legend>
+        <input type="radio" name="case" id="c1" aria-controls="case1" checked><label for="c1">Returning assistant</label>
+        <input type="radio" name="case" id="c2" aria-controls="case2"><label for="c2">Different assistant</label>
+        <input type="radio" name="case" id="c3" aria-controls="case3"><label for="c3">Bill feed unavailable</label>
+        <input type="radio" name="case" id="c4" aria-controls="case4"><label for="c4">Different service</label>
+        <div class="panels">
+          <article id="case1" class="case"><h3>Cedar returns for the November bill.</h3><div class="facts"><span>Amount <b>₹1,850</b></span><span>Proposed service <b>A</b></span><span>Instruction <b>A</b></span></div><p>The customer independently confirmed Cedar’s October payment on the bank’s own screen. The bank can link that confirmation to a settled bill. The current grant, instruction, bill and available budget are valid, and ordinary transaction risk is low.</p><details><summary>Reveal the bank’s decision</summary><p><span class="answer">Allow.</span> The earlier receipt belongs to Cedar and this service. The bank can omit one extra customer prompt, issue a short-lived exact approval for November, and recheck all conditions at posting.</p></details></article>
+          <article id="case2" class="case"><h3>Cedar is authorized, but Lumen earned the prior receipt.</h3><div class="facts"><span>Amount <b>₹1,850</b></span><span>Proposed service <b>A</b></span><span>Instruction <b>A</b></span></div><p>The household, biller and service are familiar. Both agents have their own valid grants and draw on the same service allowance. Last month it was Lumen’s payment that the customer reviewed.</p><details><summary>Reveal the bank’s decision</summary><p><span class="answer">Step up.</span> The bank asks the customer to check the exact service, bill reference, biller, payee, period, currency and amount. Accepting can approve Cedar’s attempt. Declining or timing out creates no payment.</p></details></article>
+          <article id="case3" class="case"><h3>The bank cannot verify the current bill.</h3><div class="facts"><span>Amount <b>₹1,850</b></span><span>Proposed service <b>A</b></span><span>Instruction <b>A</b></span></div><p>Cedar and the customer’s instruction both check out. The bill registry is unavailable, so the bank cannot establish that this particular bill is still payable.</p><details><summary>Reveal the bank’s decision</summary><p><span class="answer">Hold.</span> Record the missing source, leave the ledger untouched and request a fresh decision when the registry recovers. The customer sees a pending review.</p></details></article>
+          <article id="case4" class="case"><h3>The independent instruction names the other service.</h3><div class="facts"><span>Amount <b>₹1,850</b></span><span>Proposed service <b>A</b></span><span>Instruction <b>B</b></span></div><p>Cedar’s signed grant still permits a proposal for A. The customer’s current instruction now names B. Both bills have the same amount and the same electricity company.</p><details><summary>Reveal the bank’s decision</summary><p><span class="answer">Block.</span> The customer approved service B. Cedar proposed service A. The bank records the mismatch and creates no ledger entry or grant use.</p></details></article>
+        </div>
+      </fieldset>
+    </section>
+    <section class="chapter" id="bank" aria-labelledby="bank-title"><h2 id="bank-title">What the bank needs to know</h2><p class="intro">The assistant proposes the payment. The bank independently checks the presenter, permission, customer instruction and current bill.</p>
+      <figure class="flow-fig"><a href="assets/authorization.svg" aria-label="Open the full-size authorization diagram"><img src="assets/authorization.svg" width="1020" height="428" alt="A signed grant, private customer instruction and unique current bill all feed the bank’s check of exact payment terms."></a><figcaption class="caption">Select the diagram to read it at full size.</figcaption></figure>
+      <div class="narrative-grid"><div><h3>Identify the actor</h3><p>The session scorer reports human, scripted bot or LLM agent, shows when that estimate is uncertain, and explains its 0–100 trust score for the proposed action.</p></div><div><h3>Authorize the debit</h3><p>The protected writer checks the grant, instruction, payable bill, exact approval and remaining uses. It records one receipt. An identical retry returns the same receipt.</p></div></div>
+    </section>
+    <section class="chapter" id="research" aria-labelledby="research-title"><h2 id="research-title">Who earned the last confirmation?</h2><p class="intro">A bank can already recognize a familiar household and biller. We want to measure whether it helps to remember which authenticated assistant completed the last payment after the customer checked its exact terms.</p>
+      <figure class="history"><a href="assets/confirmation-history.svg" aria-label="Open the full-size confirmation history diagram"><img src="assets/confirmation-history.svg" width="1020" height="374" alt="Cedar’s customer-confirmed October settlement can inform a November payment under the same conditions. A different enrolled assistant requires its own exact review under the proposed policy."></a><figcaption class="caption">Select the diagram to read it at full size.</figcaption></figure>
+      <p class="quote">A private change of mind can leave every bank record looking normal. A fresh customer answer can reveal information that a familiar agent and a valid grant cannot.</p>
+    </section>
+    <section class="chapter" id="study" aria-labelledby="study-title"><h2 id="study-title">What would count as a win?</h2><p class="intro">Replay each policy against the same starting bank state and the same protected writer. These are targets for the proposed experiment.</p>
+      <div class="study-grid"><article><strong>10 fewer</strong><p>Extra prompts per 100 eligible legitimate bills versus always asking, at the lower one-sided 95% confidence bound.</p></article><article><strong>At most 1</strong><p>Additional adverse completion per 100 eligible adverse proposals versus always asking, at the upper one-sided 95% bound.</p></article><article><strong>Fair comparison</strong><p>Test ordinary customer–biller history and same-assistant settlements at comparable prompt burden. A rule given the same facts should tie.</p></article></div>
+      <details class="more"><summary>What evidence exists today?</summary><p>An earlier 12-case local comparison produced 4 prompts and 2 of 4 adverse payments for the selective policy, versus 7 prompts and 1 of 4 for fresh confirmation. The writes were observed in the simulator. The labels and customer replies were designed. The new history rule is untested.</p></details>
+      <details class="more"><summary>What data would the study need?</summary><p>The competition calls for at least 1,000 labeled sessions, including 50 genuine human sessions, and an unseen framework or configuration. The team has collected zero genuine sessions. Use written consent, fictional accounts, coarse events and group-separated test data, then report classifications, abstention, latency, prompts, costs and adverse writes.</p></details>
+      <details class="more"><summary>Which existing work does this build on?</summary><p>Signed mandates and agent request authentication have established precedents. RBI’s bill-payment directions also describe fetching a bill before payment. Read the primary sources. <a href="https://github.com/google-agentic-commerce/AP2/blob/v0.2.0/docs/ap2/specification.md">Google AP2</a> · <a href="https://developer.visa.com/docs/trusted-agent-protocol/trusted-agent-protocol-specifications">Visa Trusted Agent Protocol</a> · <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12616">RBI BBPS Directions</a></p></details>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Mandate Lab · KYA Gateway idea proposal</span><span><a href="README.md">GitHub README</a> · <a href="assets/artwork.txt">Illustration credit</a> · <a href="#main">Back to the idea</a></span></div></footer>
+</body>
+</html>

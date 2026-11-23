@@ -1,0 +1,6 @@
+Metered homes
+
+Original editorial illustration generated for this idea document using the built-in OpenAI image generation tool. It depicts fictional homes. The decision figures in this folder are separately authored explanatory diagrams.
+
+Final illustration prompt
+Editorial illustration for the KYA Gateway idea README, a hackathon proposal about delegated payment of two fictional electricity accounts. Wide landscape panorama about 2.3:1. A beautifully detailed hand-pulled two-colour linocut / editorial print of two distinct neighboring Indian homes at early evening, one small multi-storey house and one older house with a balcony, two visible individual electricity meter boxes with cables leading to one shared utility pole, warm amber lit windows against a dark petroleum teal sky, faded warm cream paper and restrained terracotta details, precise fine engraved hatching, quiet practical domestic scene, cinematic yet legible at small size. Both homes equally important and clearly separate, framing leaves breathing space, no words, letters, numerals, logos, interface, lettering, watermarks or typography. Printmaking illustration edge to edge, no text overlays.

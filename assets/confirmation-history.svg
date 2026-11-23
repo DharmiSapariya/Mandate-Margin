@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 374" width="1020" height="374" role="img" aria-labelledby="title desc">
+  <title id="title">Which assistant earned the prior confirmation?</title>
+  <desc id="desc">The customer reviewed a prior payment for Cedar. On the next eligible bill, Cedar's scoped history can support an allow recommendation. A different enrolled assistant, Lumen, receives an exact confirmation request under the proposed rule.</desc>
+  <defs>
+    <style>.k{font:600 15px Arial,sans-serif;letter-spacing:1.4px;fill:#35645a}.t{font:700 28px Georgia,serif;fill:#152e2c}.s{font:18.5px Arial,sans-serif;fill:#284740}.a{font:700 20px Arial,sans-serif;fill:#155b4d}.q{font:700 20px Arial,sans-serif;fill:#80471c}</style>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8" fill="#648277"/></marker>
+  </defs>
+  <rect width="1020" height="374" rx="12" fill="#f5f1e6"/>
+  <text x="34" y="46" class="k">OCTOBER  /  OBSERVED HISTORY</text><text x="536" y="46" class="k">NOVEMBER  /  PROPOSED DECISION</text><path d="M34 62h952" stroke="#a9b7a7"/>
+  <rect x="34" y="97" width="354" height="209" rx="5" fill="#fffdf6" stroke="#c1cbbb"/><path d="M34 97h354" stroke="#236557" stroke-width="5"/>
+  <text x="54" y="141" class="t">Cedar’s prior bill</text><text x="54" y="181" class="s">The customer reviewed the exact</text><text x="54" y="208" class="s">terms on the bank’s private desk.</text><text x="54" y="254" class="s">The bank recorded the settlement</text><text x="54" y="281" class="s">for Cedar and service A.</text>
+  <path d="M388 201h54v-66h82m-82 66v83h82" fill="none" stroke="#648277" stroke-width="2.5"/><path d="M510 135h15m-15 149h15" fill="none" stroke="#648277" stroke-width="2.5" marker-end="url(#arr)"/>
+  <rect x="536" y="83" width="450" height="115" rx="5" fill="#e2efe3" stroke="#b2cbbc"/><text x="554" y="119" class="a">Cedar proposes the new bill</text><text x="554" y="153" class="s">With all bank checks satisfied and risk low,</text><text x="554" y="179" class="s">the bank can skip an extra customer prompt.</text>
+  <rect x="536" y="223" width="450" height="115" rx="5" fill="#faead6" stroke="#d9b28e"/><text x="554" y="259" class="q">Lumen proposes the new bill</text><text x="554" y="293" class="s">Lumen has its own valid grant. The bank</text><text x="554" y="319" class="s">asks the customer to review these terms.</text>
+</svg>
