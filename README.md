@@ -1,5 +1,5 @@
 <!-- kya-gateway-idea: publish-v1 -->
-# KYA Gateway
+# KYA Gateway-IIT-B
 
 **How should a bank decide whether an AI assistant can pay this particular bill?**
 
