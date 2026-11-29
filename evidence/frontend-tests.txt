@@ -1,0 +1,11 @@
+✔ authority determines mandatory holds and blocks (1.270083ms)
+✔ fixtures replay consistently and missing history uses base (13.555041ms)
+✔ provider reports distinct empty, unavailable and error states (732.238333ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 860.27875

@@ -1,0 +1,479 @@
+[
+  {
+    "id": "26-1",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 321600,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "26-2",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 417366,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "26-4",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 351061,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "26-10",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 413672,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "26-11",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 241576,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "26-13",
+    "family": 26,
+    "adverse": 1,
+    "amount_paise": 178466,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": 356.932
+  },
+  {
+    "id": "26-15",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 416917,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "26-16",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 80283,
+    "base": "STEP-UP",
+    "history": "ALLOW",
+    "saving_inr": 20
+  },
+  {
+    "id": "26-27",
+    "family": 26,
+    "adverse": 0,
+    "amount_paise": 951046,
+    "base": "BLOCK",
+    "history": "HOLD",
+    "saving_inr": 350
+  },
+  {
+    "id": "27-4",
+    "family": 27,
+    "adverse": 1,
+    "amount_paise": 333781,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": -667.5619999999999
+  },
+  {
+    "id": "27-15",
+    "family": 27,
+    "adverse": 0,
+    "amount_paise": 236485,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "27-19",
+    "family": 27,
+    "adverse": 0,
+    "amount_paise": 326380,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "27-20",
+    "family": 27,
+    "adverse": 0,
+    "amount_paise": 351343,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "27-25",
+    "family": 27,
+    "adverse": 0,
+    "amount_paise": 299950,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "27-29",
+    "family": 27,
+    "adverse": 0,
+    "amount_paise": 46674,
+    "base": "STEP-UP",
+    "history": "ALLOW",
+    "saving_inr": 20
+  },
+  {
+    "id": "28-4",
+    "family": 28,
+    "adverse": 0,
+    "amount_paise": 626619,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "28-25",
+    "family": 28,
+    "adverse": 0,
+    "amount_paise": 788869,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "29-0",
+    "family": 29,
+    "adverse": 0,
+    "amount_paise": 29029,
+    "base": "ALLOW",
+    "history": "STEP-UP",
+    "saving_inr": -20
+  },
+  {
+    "id": "29-7",
+    "family": 29,
+    "adverse": 1,
+    "amount_paise": 353244,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": -706.4879999999999
+  },
+  {
+    "id": "29-12",
+    "family": 29,
+    "adverse": 0,
+    "amount_paise": 42456,
+    "base": "STEP-UP",
+    "history": "ALLOW",
+    "saving_inr": 20
+  },
+  {
+    "id": "29-17",
+    "family": 29,
+    "adverse": 1,
+    "amount_paise": 360037,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": -720.0739999999998
+  },
+  {
+    "id": "29-22",
+    "family": 29,
+    "adverse": 0,
+    "amount_paise": 674624,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "29-23",
+    "family": 29,
+    "adverse": 0,
+    "amount_paise": 213183,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "29-27",
+    "family": 29,
+    "adverse": 0,
+    "amount_paise": 751519,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "29-29",
+    "family": 29,
+    "adverse": 0,
+    "amount_paise": 487711,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "30-2",
+    "family": 30,
+    "adverse": 0,
+    "amount_paise": 696355,
+    "base": "BLOCK",
+    "history": "HOLD",
+    "saving_inr": 350
+  },
+  {
+    "id": "30-3",
+    "family": 30,
+    "adverse": 0,
+    "amount_paise": 908223,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "30-5",
+    "family": 30,
+    "adverse": 1,
+    "amount_paise": 754338,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": 754.3380000000001
+  },
+  {
+    "id": "30-10",
+    "family": 30,
+    "adverse": 0,
+    "amount_paise": 231597,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "30-18",
+    "family": 30,
+    "adverse": 0,
+    "amount_paise": 369540,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "31-4",
+    "family": 31,
+    "adverse": 0,
+    "amount_paise": 670113,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "31-21",
+    "family": 31,
+    "adverse": 0,
+    "amount_paise": 1008393,
+    "base": "BLOCK",
+    "history": "HOLD",
+    "saving_inr": 350
+  },
+  {
+    "id": "31-26",
+    "family": 31,
+    "adverse": 1,
+    "amount_paise": 207653,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": 415.30600000000004
+  },
+  {
+    "id": "31-28",
+    "family": 31,
+    "adverse": 0,
+    "amount_paise": 1010266,
+    "base": "BLOCK",
+    "history": "HOLD",
+    "saving_inr": 350
+  },
+  {
+    "id": "32-17",
+    "family": 32,
+    "adverse": 0,
+    "amount_paise": 712645,
+    "base": "BLOCK",
+    "history": "HOLD",
+    "saving_inr": 350
+  },
+  {
+    "id": "32-19",
+    "family": 32,
+    "adverse": 0,
+    "amount_paise": 910544,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "33-10",
+    "family": 33,
+    "adverse": 1,
+    "amount_paise": 852875,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": 852.875
+  },
+  {
+    "id": "33-15",
+    "family": 33,
+    "adverse": 0,
+    "amount_paise": 232589,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "33-24",
+    "family": 33,
+    "adverse": 0,
+    "amount_paise": 40658,
+    "base": "STEP-UP",
+    "history": "ALLOW",
+    "saving_inr": 20
+  },
+  {
+    "id": "33-26",
+    "family": 33,
+    "adverse": 0,
+    "amount_paise": 333772,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "34-11",
+    "family": 34,
+    "adverse": 0,
+    "amount_paise": 330641,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "34-14",
+    "family": 34,
+    "adverse": 0,
+    "amount_paise": 543434,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "34-20",
+    "family": 34,
+    "adverse": 1,
+    "amount_paise": 175679,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": 351.35799999999995
+  },
+  {
+    "id": "34-26",
+    "family": 34,
+    "adverse": 0,
+    "amount_paise": 300855,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "35-1",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 44822,
+    "base": "STEP-UP",
+    "history": "ALLOW",
+    "saving_inr": 20
+  },
+  {
+    "id": "35-4",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 47416,
+    "base": "STEP-UP",
+    "history": "ALLOW",
+    "saving_inr": 20
+  },
+  {
+    "id": "35-10",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 225507,
+    "base": "STEP-UP",
+    "history": "HOLD",
+    "saving_inr": -130
+  },
+  {
+    "id": "35-15",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 657776,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "35-16",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 389152,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "35-18",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 401020,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  },
+  {
+    "id": "35-19",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 1045773,
+    "base": "BLOCK",
+    "history": "HOLD",
+    "saving_inr": 350
+  },
+  {
+    "id": "35-27",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 921753,
+    "base": "HOLD",
+    "history": "BLOCK",
+    "saving_inr": -350
+  },
+  {
+    "id": "35-29",
+    "family": 35,
+    "adverse": 0,
+    "amount_paise": 410400,
+    "base": "HOLD",
+    "history": "STEP-UP",
+    "saving_inr": 130
+  }
+]

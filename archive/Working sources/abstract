@@ -1,0 +1,31 @@
+Problem and domain
+We choose Know Your Agent in Fraud Detection and Prevention. Consider a customer who authorizes an assistant to pay either of two electricity accounts. A transfer to the second account can satisfy every signed limit even when the customer meant to pay the first. The bank must decide whether the available evidence justifies interrupting that payment. Our proposal, Mandate Margin, asks how much a bank gains by consulting transaction history after it has established who could authorize the transfer and what the authorization covers.
+
+Understanding the challenge
+Three facts can diverge: who operated a session, whether a payment was permitted, and whether the customer intended it. A legitimate assistant may act unusually quickly. A compromised assistant may use a familiar device and a valid credential. When private instructions differ but the bank sees identical events, no classifier can distinguish the transactions from those observations. We will make that limit visible in the demonstration.
+
+Proposed approach
+A local mock bank will accept a time-ordered JSON event list covering navigation, clicks, keystroke events, form submissions, API calls and transactions. Each event carries session, time and coarse client attributes. At the payment boundary, a multinomial logistic classifier will estimate human, scripted bot or LLM agent from event transitions and interval summaries. A separate verifier will check the authenticated session and, for delegated payments, a signed grant binding the principal and agent to permitted payees, merchant categories, amounts, frequency and expiry. The bank will check the submitted payment against its own ledger. A definite scope breach will block the request.
+
+For an admissible payment, a calibrated logistic model will estimate adverse-intent risk from prior payee relationships, amount changes, recent activity and verified agent provenance. The trust score will express safety from zero to one hundred. The decision engine will choose among allow, step-up authentication, hold and block using the organizer’s rupee cost matrix and the amount at stake. Every response will include the predicted actor, trust score, action, ranked plain-language reasons and scoring latency. An actor prediction alone cannot authorize a transfer or trigger a block.
+
+Minimum viable scope
+We plan 1,200 labelled sessions across login, balance inquiry, payee creation, transfer and merchant payment. The target includes 120 human sessions from consenting volunteers using fictitious accounts, 480 scripted sessions and 600 sessions run by a local Qwen2.5-1.5B-Instruct tool agent. We will submit the engineered dataset, labels, generator and split manifest. A FastAPI service will score locally on a laptop CPU. The live demonstration will include a human payment, an authorized agent payment and a simulated compromised-agent payment.
+
+Stretch ambitions
+Once the complete scoring path works, we will evaluate human-like timing and navigation separately and add a second documented fraud scenario. The signed grant is included in our core design because testing the value of history requires a credible authorization baseline.
+
+Expected impact
+We will report rupees lost or spent on friction per thousand sessions, together with the fraction of legitimate customers and delegates interrupted. These measures let an analyst distinguish savings on fraud from costs shifted to customers who must confirm routine bills.
+
+Novelty and differentiation
+Our contribution is a matched test of the bank’s decision. In one pair we will change only the signed permission. In another we will keep the payment and permission fixed and change the prior relationship with the recipient. A third pair will have identical visible evidence and different private intent. A confident distinction on that third pair would reveal a flaw in our experiment.
+
+Evaluation plan
+We will reserve 240 sessions for a locked test, including a redirection configuration absent from training and validation. Volunteers, principals and related scenario variants will stay within one split. We will report actor macro-F1 and per-class recall, fraud ROC-AUC and PR-AUC overall and on the unseen configuration, reason coverage, and median and p95 scoring latency. Targets are reasons for every decision and p95 below 100 milliseconds excluding network time. We will compare cost against allow-all, simple rules and tuned rules with the same history. Our principal test asks whether the learned model lowers paired cost on valid mandates without increasing legitimate interventions. We will report clustered uncertainty intervals even if the rules win. To prevent accidental leakage, the evaluator will keep the customer’s private task card, scenario identifiers and events after the decision inaccessible to both classifiers.
+
+Responsible design
+We will collect event categories and timing summaries, discard typed values and use synthetic payees. Unavailable verification state will hold funds for review. A trusted customer screen will bind any fresh approval to the exact amount and destination. We will audit interruption rates for new principals and different input methods.
+
+Feasibility and risks
+The build divides into mock banking, data collection, modelling and independent evaluation. Only the session generator needs a language model. Synthetic labels and limited volunteer diversity are the largest threats to interpretation. We will have a separate team member author held-out tasks, include benign unusual payments, and disclose uncertainty for small groups. Any measured benefit will apply to the published scenarios and cost assumptions.

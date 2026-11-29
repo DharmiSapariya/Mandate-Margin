@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{182238}
+\definecolor{accent}{HTML}{A63237}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.08}
+\newcommand{\sectionline}[1]{{\large\bfseries\color{accent} #1}\par}
+\begin{document}
+\color{ink}
+{\small\sffamily PERFIOS $\times$ IIT BOMBAY TECHFEST \hfill ROUND 1 / KNOW YOUR AGENT}\par
+{\Huge\bfseries Mandate Margin}\par
+{\large Evidence for releasing a delegated bank payment}\par
+\medskip
+\sectionline{The payment decision}
+A customer permits an assistant to pay either of two electricity accounts. This month the assistant selects the second. The credential is genuine, the account is permitted and the amount is within scope. Should the bank release the payment? For Problem 2, Know Your Agent, Mandate Margin examines what a bank can learn between verifying a delegation and posting a debit. Its central question is whether the customer's settled history with the recipient justifies an interruption when the mandate itself permits the transfer.
+
+The local banking prototype accepts a time-ordered JSON session ending in a payment request. Events contain timestamps, interaction types, device and client attributes. A multinomial logistic classifier uses event count, mean timing gap and the proportions of tool calls and keystrokes to classify human, scripted and language-model-driven interaction profiles. This classification is diagnostic. It has no vote in payment release. A customer using an automated assistant can therefore receive the same decision as another customer presenting the same authority and transaction evidence.
+
+\sectionline{Authority and execution}
+The bank authenticates the delegate and verifies its own Ed25519 signature over the mandate. It checks the issuer, holder, beneficiary, merchant category, amount, rolling frequency limit, expiry and revocation. A hard violation produces DENIED and BLOCK. An unavailable verifier produces UNAVAILABLE and HOLD. Both responses omit the fraud probability. Once authority is VERIFIED, the risk model estimates the probability of an adverse transaction under the synthetic benchmark distribution. The release safety index is the rounded complement of that estimate on a 0--100 scale. A zero sentinel marks an ineligible or unassessed request alongside its explicit authority state.
+
+For eligible requests, two logistic models share the amount, scope utilization, merchant category and bank-derived new-payee flag. The History Policy also uses the count, recency and typical size of settled payments to that recipient. Unavailable optional history selects the Base Policy. A sigmoid fitted on development data calibrates each model. The active policy prices ALLOW, STEP-UP, HOLD and BLOCK using the organizer's loss and customer-friction assumptions. The API returns reasons and scoring latency. For a step-up, the owner confirms the exact beneficiary, amount and payment digest. Within one SQLite write transaction the bank rechecks authority, account version, freshness and funds. Replaying a settled request returns its receipt.
+
+\newpage
+\sectionline{What history buys}
+Our contribution is a paired measurement of the value of recipient history after authorization. A reduced loss on a redirected payment must pay for extra interruptions on legitimate switches. A seeded generator creates private task assignments independently of the scoring interface. Its adverse label compares the requested beneficiary with the intended beneficiary. The bank receives observable evidence only. The dataset covers 1,080 synthetic sessions in 36 scenario families, with 600 sessions for training, 180 for development and 300 for testing. The test partition introduces redirection to a different account in the same beneficiary group and includes legitimate switches to such accounts.
+
+We compare both policies with allow-all, a new-payee rule and rules tuned on development cases. On 264 eligible test payments, history changed 53 decisions. Its estimated saving was INR 1,427 per 1,000 eligible payments. A paired family bootstrap placed the 95 percent interval between a loss of INR 25,177 and a saving of INR 22,855. These data leave the direction of the benefit unresolved. Among 219 legitimate eligible transfers, Base interrupted 213 and History interrupted 208. That burden matters even where expected cost falls. In 500 sequential requests on a local ARM laptop, the in-process API had a 95th-percentile response time of 8.14 milliseconds and returned reasons for every request. We also report legitimate interruptions, residual adverse loss, discrimination, calibration and sensitivity to intervention costs. A bank evaluating deployment would need evidence that an apparent saving survives changes in recipient mix, incident prevalence and the cost of contacting customers.
+
+\sectionline{Scope and safeguards}
+The implemented demonstrator covers delegated transfers, signed grants, an event scoring endpoint, three-way actor classification, cost-based decisions and an operator console. Its audit trail lets a reviewer move from a decision to the authority check and settlement receipt. To complete the organizer's interaction benchmark we plan to collect at least 50 consented human sessions and run an actual constrained language-model assistant across login, balance inquiry, payee addition, transfer and merchant-payment tasks. Generated profiles currently stand in for every actor class. Their classification accuracy cannot establish performance with people, assistive technology or real agents.
+
+We use fictitious accounts and collect event types without typed content. For participant sessions we will obtain consent, minimize identifiers and keep related sessions within one split. We will compare legitimate interruption rates across input methods and recipient tenure and report subgroup sizes. A verifier outage, missing model or stale approval leaves funds under bank control. The single-bank prototype runs on a developer laptop. A larger study would replay changed decisions with reviewers, stress-test latency under concurrency and repeat the experiment with a second agent controller. Even perfect verification cannot recover a customer's private task when two intentions produce identical bank-visible evidence.
+
+\end{document}

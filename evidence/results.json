@@ -1,0 +1,623 @@
+{
+  "model_sha256": "7d93cc39259752c3285df01882202fdc9ddf9013e067c5e1f894c0f64d66ca94",
+  "seed": 20261129,
+  "human_sessions": 0,
+  "real_llm_sessions": 0,
+  "synthetic_sessions": 1080,
+  "actor_macro_f1": 0.9533333333333333,
+  "actor_recall": [
+    0.96,
+    0.96,
+    0.94
+  ],
+  "actor_confusion": [
+    [
+      96,
+      1,
+      3
+    ],
+    [
+      1,
+      96,
+      3
+    ],
+    [
+      3,
+      3,
+      94
+    ]
+  ],
+  "actor_order": [
+    "Human",
+    "Scripted bot",
+    "LLM agent"
+  ],
+  "all": {
+    "official": {
+      "allow_all": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 454239.87,
+        "friction": 0.0,
+        "adverse_intercepted": 0,
+        "interruptions": 0,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.0,
+        "cost_per_1000": 1514132.9
+      },
+      "new_payee": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 262795.645,
+        "friction": 10740.0,
+        "adverse_intercepted": 16,
+        "interruptions": 33,
+        "false_block_rate": 0.0875,
+        "hold_rate": 0.0,
+        "step_rate": 0.043333333333333335,
+        "cost_per_1000": 911785.4833333333
+      },
+      "tuned_rules": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 127687.588,
+        "friction": 11759.999999999985,
+        "adverse_intercepted": 42,
+        "interruptions": 84,
+        "false_block_rate": 0.0875,
+        "hold_rate": 0.0,
+        "step_rate": 0.3,
+        "cost_per_1000": 464825.29333333333
+      },
+      "base": {
+        "n": 300,
+        "adverse_n": 60,
+        "roc_auc": 0.6916666666666667,
+        "pr_auc": 0.4155784823986115,
+        "ap": 0.421303599551377,
+        "brier": 0.14559237334163014,
+        "ece": 0.05012440999800877,
+        "recall": 0.13333333333333333,
+        "precision": 0.6666666666666666,
+        "confusion": [
+          [
+            236,
+            4
+          ],
+          [
+            52,
+            8
+          ]
+        ],
+        "loss": 17826.618000000002,
+        "friction": 37840.0,
+        "adverse_intercepted": 60,
+        "interruptions": 234,
+        "false_block_rate": 0.175,
+        "hold_rate": 0.41,
+        "step_rate": 0.35,
+        "cost_per_1000": 185555.39333333334
+      },
+      "history": {
+        "n": 300,
+        "adverse_n": 60,
+        "roc_auc": 0.7410416666666666,
+        "pr_auc": 0.4688889960298037,
+        "ap": 0.4729981459891976,
+        "brier": 0.13916134859363571,
+        "ece": 0.049276520075290334,
+        "recall": 0.21666666666666667,
+        "precision": 0.5909090909090909,
+        "confusion": [
+          [
+            231,
+            9
+          ],
+          [
+            47,
+            13
+          ]
+        ],
+        "loss": 17189.933,
+        "friction": 38100.0,
+        "adverse_intercepted": 60,
+        "interruptions": 229,
+        "false_block_rate": 0.19166666666666668,
+        "hold_rate": 0.36333333333333334,
+        "step_rate": 0.36,
+        "cost_per_1000": 184299.77666666667
+      }
+    },
+    "double_friction": {
+      "allow_all": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 454239.87,
+        "friction": 0.0,
+        "adverse_intercepted": 0,
+        "interruptions": 0,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.0,
+        "cost_per_1000": 1514132.9
+      },
+      "new_payee": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 262795.645,
+        "friction": 21479.99999999994,
+        "adverse_intercepted": 16,
+        "interruptions": 33,
+        "false_block_rate": 0.0875,
+        "hold_rate": 0.0,
+        "step_rate": 0.043333333333333335,
+        "cost_per_1000": 947585.4833333332
+      },
+      "tuned_rules": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 127687.588,
+        "friction": 23519.999999999985,
+        "adverse_intercepted": 42,
+        "interruptions": 84,
+        "false_block_rate": 0.0875,
+        "hold_rate": 0.0,
+        "step_rate": 0.3,
+        "cost_per_1000": 504025.29333333333
+      },
+      "base": {
+        "n": 300,
+        "adverse_n": 60,
+        "roc_auc": 0.6916666666666667,
+        "pr_auc": 0.4155784823986115,
+        "ap": 0.421303599551377,
+        "brier": 0.14559237334163014,
+        "ece": 0.05012440999800877,
+        "recall": 0.13333333333333333,
+        "precision": 0.6666666666666666,
+        "confusion": [
+          [
+            236,
+            4
+          ],
+          [
+            52,
+            8
+          ]
+        ],
+        "loss": 25380.747,
+        "friction": 54440.0,
+        "adverse_intercepted": 59,
+        "interruptions": 221,
+        "false_block_rate": 0.11666666666666667,
+        "hold_rate": 0.31333333333333335,
+        "step_rate": 0.46,
+        "cost_per_1000": 266069.1566666667
+      },
+      "history": {
+        "n": 300,
+        "adverse_n": 60,
+        "roc_auc": 0.7410416666666666,
+        "pr_auc": 0.4688889960298037,
+        "ap": 0.4729981459891976,
+        "brier": 0.13916134859363571,
+        "ece": 0.049276520075290334,
+        "recall": 0.21666666666666667,
+        "precision": 0.5909090909090909,
+        "confusion": [
+          [
+            231,
+            9
+          ],
+          [
+            47,
+            13
+          ]
+        ],
+        "loss": 29448.066,
+        "friction": 52679.99999999999,
+        "adverse_intercepted": 59,
+        "interruptions": 220,
+        "false_block_rate": 0.125,
+        "hold_rate": 0.25,
+        "step_rate": 0.51,
+        "cost_per_1000": 273760.22
+      }
+    },
+    "weak_step": {
+      "allow_all": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 454239.87,
+        "friction": 0.0,
+        "adverse_intercepted": 0,
+        "interruptions": 0,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.0,
+        "cost_per_1000": 1514132.9
+      },
+      "new_payee": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 264268.935,
+        "friction": 10740.0,
+        "adverse_intercepted": 16,
+        "interruptions": 33,
+        "false_block_rate": 0.0875,
+        "hold_rate": 0.0,
+        "step_rate": 0.043333333333333335,
+        "cost_per_1000": 916696.45
+      },
+      "tuned_rules": {
+        "n": 300,
+        "adverse_n": 60,
+        "loss": 167763.18,
+        "friction": 11760.0,
+        "adverse_intercepted": 42,
+        "interruptions": 84,
+        "false_block_rate": 0.0875,
+        "hold_rate": 0.0,
+        "step_rate": 0.3,
+        "cost_per_1000": 598410.6
+      },
+      "base": {
+        "n": 300,
+        "adverse_n": 60,
+        "roc_auc": 0.6916666666666667,
+        "pr_auc": 0.4155784823986115,
+        "ap": 0.421303599551377,
+        "brier": 0.14559237334163014,
+        "ece": 0.05012440999800877,
+        "recall": 0.13333333333333333,
+        "precision": 0.6666666666666666,
+        "confusion": [
+          [
+            236,
+            4
+          ],
+          [
+            52,
+            8
+          ]
+        ],
+        "loss": 18582.475000000002,
+        "friction": 42180.0,
+        "adverse_intercepted": 59,
+        "interruptions": 230,
+        "false_block_rate": 0.175,
+        "hold_rate": 0.5366666666666666,
+        "step_rate": 0.20666666666666667,
+        "cost_per_1000": 202541.58333333337
+      },
+      "history": {
+        "n": 300,
+        "adverse_n": 60,
+        "roc_auc": 0.7410416666666666,
+        "pr_auc": 0.4688889960298037,
+        "ap": 0.4729981459891976,
+        "brier": 0.13916134859363571,
+        "ece": 0.049276520075290334,
+        "recall": 0.21666666666666667,
+        "precision": 0.5909090909090909,
+        "confusion": [
+          [
+            231,
+            9
+          ],
+          [
+            47,
+            13
+          ]
+        ],
+        "loss": 14727.218,
+        "friction": 41790.0,
+        "adverse_intercepted": 59,
+        "interruptions": 225,
+        "false_block_rate": 0.19166666666666668,
+        "hold_rate": 0.4866666666666667,
+        "step_rate": 0.22,
+        "cost_per_1000": 188390.72666666665
+      }
+    }
+  },
+  "margin": {
+    "net_per_1000": 1426.837121212121,
+    "interval95": [
+      -25176.76437284978,
+      22855.196385830717
+    ],
+    "changed": 53
+  },
+  "eligible": {
+    "official": {
+      "allow_all": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 267952.16,
+        "friction": 0.0,
+        "adverse_intercepted": 0,
+        "interruptions": 0,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.0,
+        "cost_per_1000": 1014970.3030303029
+      },
+      "new_payee": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 262795.645,
+        "friction": 240.0,
+        "adverse_intercepted": 1,
+        "interruptions": 12,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.04924242424242424,
+        "cost_per_1000": 996347.1401515153
+      },
+      "tuned_rules": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 127687.588,
+        "friction": 1260.0,
+        "adverse_intercepted": 27,
+        "interruptions": 63,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.3409090909090909,
+        "cost_per_1000": 488437.8333333333
+      },
+      "base": {
+        "n": 264,
+        "adverse_n": 45,
+        "roc_auc": 0.6490106544901066,
+        "pr_auc": 0.2703555427979428,
+        "ap": 0.28514316645246285,
+        "brier": 0.1367506163482961,
+        "ece": 0.039622504591163905,
+        "recall": 0.0,
+        "precision": 0.0,
+        "confusion": [
+          [
+            219,
+            0
+          ],
+          [
+            45,
+            0
+          ]
+        ],
+        "loss": 17826.618000000002,
+        "friction": 27340.0,
+        "adverse_intercepted": 45,
+        "interruptions": 213,
+        "false_block_rate": 0.0958904109589041,
+        "hold_rate": 0.4659090909090909,
+        "step_rate": 0.3977272727272727,
+        "cost_per_1000": 171085.67424242425
+      },
+      "history": {
+        "n": 264,
+        "adverse_n": 45,
+        "roc_auc": 0.7066463723997971,
+        "pr_auc": 0.3232595500871839,
+        "ap": 0.33062754303724573,
+        "brier": 0.13297197693011273,
+        "ece": 0.05531144323036769,
+        "recall": 0.06666666666666667,
+        "precision": 0.6,
+        "confusion": [
+          [
+            217,
+            2
+          ],
+          [
+            42,
+            3
+          ]
+        ],
+        "loss": 17189.933,
+        "friction": 27599.999999999996,
+        "adverse_intercepted": 45,
+        "interruptions": 208,
+        "false_block_rate": 0.1141552511415525,
+        "hold_rate": 0.4128787878787879,
+        "step_rate": 0.4090909090909091,
+        "cost_per_1000": 169658.83712121213
+      }
+    },
+    "double_friction": {
+      "allow_all": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 267952.16,
+        "friction": 0.0,
+        "adverse_intercepted": 0,
+        "interruptions": 0,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.0,
+        "cost_per_1000": 1014970.3030303029
+      },
+      "new_payee": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 262795.645,
+        "friction": 480.0,
+        "adverse_intercepted": 1,
+        "interruptions": 12,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.04924242424242424,
+        "cost_per_1000": 997256.2310606062
+      },
+      "tuned_rules": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 127687.588,
+        "friction": 2520.0,
+        "adverse_intercepted": 27,
+        "interruptions": 63,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.3409090909090909,
+        "cost_per_1000": 493210.5606060606
+      },
+      "base": {
+        "n": 264,
+        "adverse_n": 45,
+        "roc_auc": 0.6490106544901066,
+        "pr_auc": 0.2703555427979428,
+        "ap": 0.28514316645246285,
+        "brier": 0.1367506163482961,
+        "ece": 0.039622504591163905,
+        "recall": 0.0,
+        "precision": 0.0,
+        "confusion": [
+          [
+            219,
+            0
+          ],
+          [
+            45,
+            0
+          ]
+        ],
+        "loss": 25380.747,
+        "friction": 33440.0,
+        "adverse_intercepted": 44,
+        "interruptions": 200,
+        "false_block_rate": 0.0319634703196347,
+        "hold_rate": 0.3560606060606061,
+        "step_rate": 0.5227272727272727,
+        "cost_per_1000": 222805.85984848486
+      },
+      "history": {
+        "n": 264,
+        "adverse_n": 45,
+        "roc_auc": 0.7066463723997971,
+        "pr_auc": 0.3232595500871839,
+        "ap": 0.33062754303724573,
+        "brier": 0.13297197693011273,
+        "ece": 0.05531144323036769,
+        "recall": 0.06666666666666667,
+        "precision": 0.6,
+        "confusion": [
+          [
+            217,
+            2
+          ],
+          [
+            42,
+            3
+          ]
+        ],
+        "loss": 29448.066,
+        "friction": 31680.0,
+        "adverse_intercepted": 44,
+        "interruptions": 199,
+        "false_block_rate": 0.0410958904109589,
+        "hold_rate": 0.2840909090909091,
+        "step_rate": 0.5795454545454546,
+        "cost_per_1000": 231545.70454545456
+      }
+    },
+    "weak_step": {
+      "allow_all": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 267952.16,
+        "friction": 0.0,
+        "adverse_intercepted": 0,
+        "interruptions": 0,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.0,
+        "cost_per_1000": 1014970.3030303029
+      },
+      "new_payee": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 264268.935,
+        "friction": 240.0,
+        "adverse_intercepted": 1,
+        "interruptions": 12,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.04924242424242424,
+        "cost_per_1000": 1001927.7840909091
+      },
+      "tuned_rules": {
+        "n": 264,
+        "adverse_n": 45,
+        "loss": 167763.18,
+        "friction": 1260.0,
+        "adverse_intercepted": 27,
+        "interruptions": 63,
+        "false_block_rate": 0.0,
+        "hold_rate": 0.0,
+        "step_rate": 0.3409090909090909,
+        "cost_per_1000": 640239.3181818182
+      },
+      "base": {
+        "n": 264,
+        "adverse_n": 45,
+        "roc_auc": 0.6490106544901066,
+        "pr_auc": 0.2703555427979428,
+        "ap": 0.28514316645246285,
+        "brier": 0.1367506163482961,
+        "ece": 0.039622504591163905,
+        "recall": 0.0,
+        "precision": 0.0,
+        "confusion": [
+          [
+            219,
+            0
+          ],
+          [
+            45,
+            0
+          ]
+        ],
+        "loss": 18582.475000000002,
+        "friction": 31679.999999999996,
+        "adverse_intercepted": 44,
+        "interruptions": 209,
+        "false_block_rate": 0.0958904109589041,
+        "hold_rate": 0.6098484848484849,
+        "step_rate": 0.23484848484848486,
+        "cost_per_1000": 190388.16287878787
+      },
+      "history": {
+        "n": 264,
+        "adverse_n": 45,
+        "roc_auc": 0.7066463723997971,
+        "pr_auc": 0.3232595500871839,
+        "ap": 0.33062754303724573,
+        "brier": 0.13297197693011273,
+        "ece": 0.05531144323036769,
+        "recall": 0.06666666666666667,
+        "precision": 0.6,
+        "confusion": [
+          [
+            217,
+            2
+          ],
+          [
+            42,
+            3
+          ]
+        ],
+        "loss": 14727.218,
+        "friction": 31290.0,
+        "adverse_intercepted": 44,
+        "interruptions": 204,
+        "false_block_rate": 0.1141552511415525,
+        "hold_rate": 0.553030303030303,
+        "step_rate": 0.25,
+        "cost_per_1000": 174307.64393939395
+      }
+    }
+  }
+}

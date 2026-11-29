@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1120" height="740" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1120 740" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1120" height="740"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-740)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1120" height="740" rx="8" ry="8" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="36" y="705" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(65%,19%,21%); stroke:none;" transform="translate(0,1410) scale(1,-1)">MANDATE MARGIN     /     KNOW YOUR AGENT</text>
+			<text x="36" y="663" style="font-family: Helvetica-Bold; font-size: 33px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1326) scale(1,-1)">From a delegated request to a bank receipt</text>
+			<text x="36" y="636" style="font-family: Helvetica; font-size: 15px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1272) scale(1,-1)">Single-customer local bank  /  Synthetic funds  /  Offline evaluation isolated from the payment path</text>
+			<rect x="36" y="497" width="277" height="106" rx="8" ry="8" style="stroke: rgb(94%,96%,96%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="52" y="576" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(14%,27%,40%); stroke:none;" transform="translate(0,1152) scale(1,-1)">01   Session intake</text>
+			<text x="52" y="552" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1104) scale(1,-1)">Ordered events + final transfer</text>
+			<text x="52" y="534" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1068) scale(1,-1)">Authenticate delegate credential</text>
+			<text x="52" y="516" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1032) scale(1,-1)">Bind grant, amount and beneficiary</text>
+			<rect x="376" y="497" width="316" height="106" rx="8" ry="8" style="stroke: rgb(94%,96%,96%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="392" y="576" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(14%,27%,40%); stroke:none;" transform="translate(0,1152) scale(1,-1)">02   Mandate authority</text>
+			<text x="392" y="552" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1104) scale(1,-1)">Ed25519 issuer and holder binding</text>
+			<text x="392" y="534" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1068) scale(1,-1)">Beneficiary, category and amount</text>
+			<text x="392" y="516" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1032) scale(1,-1)">Frequency, expiry and revocation</text>
+			<rect x="752" y="497" width="332" height="106" rx="8" ry="8" style="stroke: rgb(98%,92%,93%); stroke-linecap: butt; stroke-width: 1; fill: rgb(98%,92%,93%); fill-rule: evenodd;"/>
+			<text x="768" y="576" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(60%,14%,20%); stroke:none;" transform="translate(0,1152) scale(1,-1)">DENIED    /    BLOCK</text>
+			<text x="768" y="552" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1104) scale(1,-1)">Definite signature or scope failure</text>
+			<text x="768" y="534" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1068) scale(1,-1)">Record reason. No risk probability.</text>
+			<text x="768" y="516" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,1032) scale(1,-1)">Release endpoint refuses execution.</text>
+			<path d="M 313,551 L 376,551 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="376 551, 368.0658 546.7517, 368.0658 555.2483" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<path d="M 692,551 L 752,551 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="752 551, 744.0658 546.7517, 744.0658 555.2483" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="36" y="359" width="277" height="99" rx="8" ry="8" style="stroke: rgb(95%,94%,97%); stroke-linecap: butt; stroke-width: 1; fill: rgb(95%,94%,97%); fill-rule: evenodd;"/>
+			<text x="52" y="431" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(37%,30%,50%); stroke:none;" transform="translate(0,862) scale(1,-1)">Actor diagnostic</text>
+			<text x="52" y="407" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,814) scale(1,-1)">Human / scripted bot / LLM agent</text>
+			<text x="52" y="389" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,778) scale(1,-1)">Trace classifier returns a label.</text>
+			<text x="52" y="371" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,742) scale(1,-1)">Shown to the reviewer only.</text>
+			<path d="M 175,497 L 175,458 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="175 458, 170.7517 465.9342, 179.2483 465.9342" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="752" y="359" width="332" height="99" rx="8" ry="8" style="stroke: rgb(100%,96%,89%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,96%,89%); fill-rule: evenodd;"/>
+			<text x="768" y="431" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(50%,34%,9%); stroke:none;" transform="translate(0,862) scale(1,-1)">UNAVAILABLE    /    HOLD</text>
+			<text x="768" y="407" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,814) scale(1,-1)">Critical verification unavailable</text>
+			<text x="768" y="389" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,778) scale(1,-1)">Record reason. No risk probability.</text>
+			<text x="768" y="371" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,742) scale(1,-1)">Funds stay in the bank ledger.</text>
+			<path d="M 692,515 L 752,440 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="752 440, 743.7262 443.5417, 750.3609 448.8495" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="376" y="359" width="316" height="99" rx="8" ry="8" style="stroke: rgb(90%,95%,94%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="392" y="431" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(11%,38%,33%); stroke:none;" transform="translate(0,862) scale(1,-1)">03   VERIFIED    /    select policy</text>
+			<text x="392" y="407" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,814) scale(1,-1)">History available: History Policy</text>
+			<text x="392" y="389" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,778) scale(1,-1)">Optional history offline: Base Policy</text>
+			<text x="392" y="371" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,742) scale(1,-1)">Both retain the bank new-payee flag.</text>
+			<path d="M 534,497 L 534,458 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="534 458, 529.7517 465.9342, 538.2483 465.9342" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="376" y="219" width="316" height="99" rx="8" ry="8" style="stroke: rgb(94%,96%,96%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="392" y="291" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(14%,27%,40%); stroke:none;" transform="translate(0,582) scale(1,-1)">04   Transaction risk</text>
+			<text x="392" y="267" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,534) scale(1,-1)">Estimate adverse-event probability</text>
+			<text x="392" y="249" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,498) scale(1,-1)">using the selected calibrated model.</text>
+			<text x="392" y="231" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,462) scale(1,-1)">Missing model: HOLD with no estimate.</text>
+			<path d="M 534,359 L 534,318 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="534 318, 529.7517 325.9342, 538.2483 325.9342" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="752" y="219" width="332" height="99" rx="8" ry="8" style="stroke: rgb(94%,96%,96%); stroke-linecap: butt; stroke-width: 1; fill: rgb(94%,96%,96%); fill-rule: evenodd;"/>
+			<text x="768" y="291" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(14%,27%,40%); stroke:none;" transform="translate(0,582) scale(1,-1)">05   Release recommendation</text>
+			<text x="768" y="267" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,534) scale(1,-1)">Price ALLOW, STEP-UP, HOLD, BLOCK.</text>
+			<text x="768" y="249" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,498) scale(1,-1)">Select minimum expected cost.</text>
+			<text x="768" y="231" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,462) scale(1,-1)">Store decision, facts and reasons.</text>
+			<path d="M 692,268 L 752,268 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="752 268, 744.0658 263.7517, 744.0658 272.2483" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="752" y="53" width="332" height="121" rx="8" ry="8" style="stroke: rgb(90%,95%,94%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="768" y="147" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(11%,38%,33%); stroke:none;" transform="translate(0,294) scale(1,-1)">06   Bank execution</text>
+			<text x="768" y="123" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,246) scale(1,-1)">Only ALLOW or exact STEP-UP approval</text>
+			<text x="768" y="105" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,210) scale(1,-1)">Freshness, mandate, balance and version</text>
+			<text x="768" y="87" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,174) scale(1,-1)">One atomic debit plus audit receipt</text>
+			<text x="768" y="69" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,138) scale(1,-1)">Duplicate releases return the receipt.</text>
+			<path d="M 918,219 L 918,174 Z" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1.7;"/>
+			<polygon points="918 174, 913.7517 181.9342, 922.2483 181.9342" style="stroke: rgb(38%,45%,52%); stroke-linecap: butt; stroke-width: 1; fill: rgb(38%,45%,52%); fill-rule: evenodd;"/>
+			<rect x="36" y="53" width="656" height="121" rx="8" ry="8" style="stroke: rgb(96%,95%,94%); stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,95%,94%); fill-rule: evenodd;"/>
+			<text x="52" y="147" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(40%,32%,22%); stroke:none;" transform="translate(0,294) scale(1,-1)">Offline experiment    /    separate from execution</text>
+			<text x="52" y="123" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,246) scale(1,-1)">Family-level splits; actor and private task labels stay with the evaluator.</text>
+			<text x="52" y="105" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,210) scale(1,-1)">Freeze models, then compare Base and History on the same held-out transfers.</text>
+			<text x="52" y="87" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,174) scale(1,-1)">Report paired cost, interruptions, discrimination, calibration and uncertainty.</text>
+			<text x="52" y="69" style="font-family: Helvetica; font-size: 13px;fill: rgb(9%,14%,21%); stroke:none;" transform="translate(0,138) scale(1,-1)">The console receives aggregate metrics. The bank never receives task labels.</text>
+			<text x="36" y="21" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(33%,39%,45%); stroke:none;" transform="translate(0,42) scale(1,-1)">PERFIOS × IIT BOMBAY TECHFEST     /     ROUND 1 ARCHITECTURE</text>
+		</g>
+	</g>
+</svg>

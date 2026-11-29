@@ -1,0 +1,20 @@
+flowchart TD
+  U["Human / script / local LLM · untrusted activity"] --> I["Bank ingestion · validate ordered event list"]
+  I --> Y["Actor classifier · diagnostic only"]
+  L["Trusted session, keys, grant, ledger snapshot"] --> G["Identity, possession, revocation and scope"]
+  I --> G
+  G -->|eligible| B["Base evidence B · includes new-payee and frequency"]
+  B --> P["Base policy"]
+  B --> H["Supported optional settled history H"]
+  H --> Q["History policy"]
+  P --> D["Active policy · minimum expected rupee cost"]
+  Q --> D
+  G -->|denied or unverified| F["Hard block / hold / fresh approval"]
+  F --> O["Trust, action, ranked reasons, latency"]
+  D --> O
+  Y --> O
+  O --> K["Bank-only commit · recheck and debit atomically"]
+  P -.-> E["Offline comparison on identical eligible payments"]
+  Q -.-> E
+  T["Sealed task labels and official cost matrix"] --> E
+  E --> R["Changed actions · gross savings, gross harm, net margin"]

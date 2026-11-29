@@ -1,0 +1,1 @@
+PASS: seven routed screens, real HTTP, empty and failure states, auth, charts, pagination, search, filters, tabs, grant detail, audit, modal, menu and one authorized ledger release (DOM integration).

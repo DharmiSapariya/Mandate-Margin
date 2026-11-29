@@ -1,0 +1,6 @@
+Aster-electric VERIFIED ALLOW 0.06888488398986589
+Cedar-shop DENIED BLOCK None
+Meridian-electric VERIFIED STEP-UP 0.10105982746548085
+Aster-electric UNAVAILABLE HOLD None
+.
+1 passed in 1.15s

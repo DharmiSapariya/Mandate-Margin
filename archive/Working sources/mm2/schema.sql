@@ -1,0 +1,17 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE users(id TEXT PRIMARY KEY, login_hash TEXT NOT NULL, balance_paise INTEGER NOT NULL CHECK(balance_paise>=0), ledger_version INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE agents(id TEXT PRIMARY KEY, holder_pubkey BLOB NOT NULL UNIQUE, registered_ms INTEGER NOT NULL, revoked_ms INTEGER);
+CREATE TABLE payees(id TEXT PRIMARY KEY, category TEXT NOT NULL);
+CREATE TABLE mandates(id TEXT PRIMARY KEY, family_id TEXT NOT NULL, owner TEXT NOT NULL REFERENCES users, holder TEXT NOT NULL REFERENCES agents, issuer_kid TEXT NOT NULL, body BLOB NOT NULL, sig BLOB NOT NULL, expires_ms INTEGER NOT NULL, revoked_ms INTEGER, supersedes TEXT REFERENCES mandates);
+CREATE TABLE sessions(id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES users, actor_key TEXT REFERENCES agents, auth_mode TEXT NOT NULL CHECK(auth_mode IN ('direct','delegated')), expires_ms INTEGER NOT NULL, CHECK((auth_mode='direct')=(actor_key IS NULL)));
+CREATE TABLE events(session TEXT NOT NULL REFERENCES sessions, seq INTEGER NOT NULL, event_ms INTEGER NOT NULL, kind TEXT NOT NULL, clean_json TEXT NOT NULL, PRIMARY KEY(session,seq));
+CREATE TABLE payments(id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES users, session TEXT NOT NULL REFERENCES sessions, request_id TEXT NOT NULL, digest TEXT NOT NULL, payee TEXT NOT NULL REFERENCES payees, amount_paise INTEGER NOT NULL CHECK(amount_paise>0), grant_id TEXT REFERENCES mandates, status TEXT NOT NULL CHECK(status IN ('pending','settled','closed')), created_ms INTEGER NOT NULL, settled_ms INTEGER, UNIQUE(owner,request_id), CHECK((status='settled')=(settled_ms IS NOT NULL)));
+CREATE TABLE decisions(id TEXT PRIMARY KEY, payment TEXT NOT NULL REFERENCES payments, digest TEXT NOT NULL, snapshot_version INTEGER NOT NULL, model_version TEXT NOT NULL, gate TEXT NOT NULL, support TEXT NOT NULL, actor_class TEXT NOT NULL, p REAL CHECK(p BETWEEN 0 AND 1), ats INTEGER NOT NULL CHECK(ats BETWEEN 0 AND 100), action TEXT NOT NULL CHECK(action IN ('allow','step_up','hold','block')), reasons_json TEXT NOT NULL, costs_json TEXT, created_ms INTEGER NOT NULL, expires_ms INTEGER NOT NULL);
+CREATE TABLE confirmations(id TEXT PRIMARY KEY, decision TEXT NOT NULL UNIQUE REFERENCES decisions, owner TEXT NOT NULL REFERENCES users, digest TEXT NOT NULL, expires_ms INTEGER NOT NULL, approved_ms INTEGER, consumed_ms INTEGER);
+CREATE TABLE reviews(id TEXT PRIMARY KEY, decision TEXT NOT NULL REFERENCES decisions, assigned_to TEXT, disposition TEXT NOT NULL, closed_ms INTEGER);
+CREATE TABLE audit(seq INTEGER PRIMARY KEY, at_ms INTEGER NOT NULL, principal TEXT, payment TEXT REFERENCES payments, decision TEXT REFERENCES decisions, event TEXT NOT NULL, detail_json TEXT NOT NULL);
+CREATE INDEX payee_history ON payments(owner,payee,settled_ms) WHERE status='settled';
+CREATE INDEX grant_velocity ON payments(grant_id,settled_ms) WHERE status='settled';
+CREATE INDEX decision_lookup ON decisions(payment,created_ms);
+CREATE VIEW payment_history AS SELECT id,owner,payee,grant_id,amount_paise,settled_ms FROM payments WHERE status='settled';
+CREATE INDEX mandate_family ON mandates(family_id,id);

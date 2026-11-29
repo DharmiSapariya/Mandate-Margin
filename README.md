@@ -1,119 +1,501 @@
-<!-- kya-gateway-idea: publish-v1 -->
-# KYA Gateway-IIT-B
+<div align="center">
 
-**How should a bank decide whether an AI assistant can pay this particular bill?**
+# 🏦 Mandate Margin
 
-Team **Mandate Lab** · Perfios × Techfest, IIT Bombay · Problem 2, *Know Your Agent*
+### *Know Your Agent* — a local bank that checks delegated payments **before** any funds move.
 
-![An editorial print of two neighboring homes, each with its own electricity meter, connected to the same utility pole.](assets/metered-homes.png)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-ledger-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Ed25519](https://img.shields.io/badge/Signatures-Ed25519-b8212f)](https://ed25519.cr.yp.to/)
+[![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Tests](https://img.shields.io/badge/backend%20tests-19%20passed-2e9e7e)](evidence/backend-tests.txt)
+[![Funds](https://img.shields.io/badge/funds-100%25%20synthetic-orange)](#-honest-limitations)
 
-A customer has two electricity accounts. Both November bills are **₹1,850**. Both go to the same electricity company. The customer opens their bank and authorizes payment for **service A**, up to **₹2,500**. An assistant presents a genuine signed grant. Looking at its login, the payee and the amount still leaves one important question unanswered. **Which service did the customer actually approve?**
+<a href="#-demo-video">
+  <img src="docs/images/demo-video-thumbnail.png" alt="Mandate Margin console — click for the demo video" width="860">
+</a>
 
-[Try the four cases](#try-four-payment-decisions) · [Follow the bank’s checks](#how-the-bank-decides) · [Explore the research question](#who-earned-the-last-confirmation) · [See what would count as a win](#what-would-convince-us)
+**[▶ Watch the demo](#-demo-video)** · **[🚀 Quick start](#-quick-start)** · **[🧭 How it works](#-how-it-works)** · **[📊 Results](#-results)** · **[🛡️ Threat model](#-threat-model)**
 
-**Reading offline?** Open [the interactive edition](idea.html) from the extracted folder. It includes a keyboard-accessible case picker and revealable answers. On GitHub, open any of the four cases below.
+</div>
 
-## Try four payment decisions
+---
 
-In each case, Cedar proposes to pay **₹1,850 for service A**. Cedar has a valid grant covering that service. Decide whether the bank should allow, ask the customer, wait for evidence, or block. Then expand the case. These are illustrations of the proposed policy.
+## 📌 The one-minute pitch
 
-<details>
-<summary><strong>1. Cedar paid last month’s bill after the customer reviewed it. This month’s records match.</strong></summary>
+> An owner lets an AI assistant pay two electricity accounts. The assistant pays the **wrong one**. The signature is **valid**. The amount is **within the cap**. What does the bank know *before* it debits?
 
-**ALLOW.** Last month the customer reviewed the exact terms on the bank’s private screen. The bank can link that confirmation to a settled bill for Cedar, this service and the same active grant. The new bill is current, ordinary transaction risk is low and capacity remains.
+Mandate Margin is a **single-customer local bank** built to answer that. It combines two things that are usually separate:
 
-The bank can issue a short-lived approval for this month’s exact terms. The posting service checks them again before it writes one ledger entry. Last month’s receipt cannot itself pay a new bill.
-
-</details>
-
-<details>
-<summary><strong>2. The household paid last month, but Lumen was the assistant that earned the confirmation.</strong></summary>
-
-**STEP-UP.** The household and electricity company are familiar. Cedar is also legitimately enrolled. The previous customer-reviewed payment belongs to Lumen. Under the proposed policy, the customer sees **service A, Electric Co, November, ₹1,850, INR and the bill reference** on the bank’s own screen.
-
-A fresh confirmation can approve this attempt. A decline or timeout produces no payment. Whether that extra prompt helps enough to justify asking is the question we want to test.
-
-</details>
-
-<details>
-<summary><strong>3. The bank cannot retrieve the current bill from its registry.</strong></summary>
-
-**HOLD.** The bank has an instruction and a grant, but it cannot establish whether this bill is current, already paid or superseded. It records what is missing and checks again when the source becomes available. The screen shows a pending review. The ledger receives no new entry.
-
-</details>
-
-<details>
-<summary><strong>4. The bank’s active customer instruction now names service B. Cedar still proposes A.</strong></summary>
-
-**BLOCK.** The amount, payee, presenter and grant can all match the earlier case. The active instruction names the other service. The reason shown to a reviewer is *“The customer approved service B. This proposal names service A.”* There is no new payment and no grant use is consumed.
-
-</details>
-
-## How the bank decides
-
-![Three independently checked records: a signed grant covers Cedar and the service, a customer instruction identifies the authorized service, and the bank registry identifies the payable bill. All must support the same proposed payment.](assets/authorization.svg)
-
-| What the bank asks | Evidence it can use | Why it matters |
+| Layer | Question it answers | Mechanism |
 |---|---|---|
-| Who acted? | An authenticated presenter plus a session estimate of human, scripted bot or LLM agent | A familiar-looking interaction may still be uncertain. Key possession and a behavioral guess have different meanings. |
-| What may this assistant do? | A signed, scoped grant with an amount cap, expiry, permitted payee and remaining uses | An authenticated assistant still has limited authority. |
-| What did the customer ask for? | An active, independently recorded instruction on the customer’s bank screen | The assistant cannot supply the only copy of the instruction used to check its own proposal. |
-| What is payable now? | One current bank-side bill for the service, period, payee, amount and currency | A repeated or superseded bill can look identical on the assistant’s screen. |
-| What happened? | A receipt written together with approval use, budget use and bill closure | A repeated identical request should return the original receipt and create no second entry. |
+| 🔐 **Authority** | *Is this payment allowed at all?* | Ed25519-signed mandates: holder, payees, categories, per-payment ceiling, 24h count, expiry, revocation |
+| 📈 **Risk margin** | *Within what is allowed, is it worth interrupting?* | Calibrated logistic models + a cost table that picks ALLOW / STEP-UP / HOLD / BLOCK |
 
-For one ordered banking session the proposed scoring API returns an **actor class**, an **Agent Trust Score from 0 to 100** (higher means stronger support for letting this action proceed), an **action**, **ranked reasons** and **latency**. It also shows when the actor estimate is uncertain. A high score cannot override a revoked grant or a mismatched service.
+The rule that holds everything together: **a model can never override authority.** A hard denial fixes `BLOCK` *before* any cost calculation, and the release endpoint re-verifies the grant at commit time.
 
-## Who earned the last confirmation?
+> ⚠️ All funds, identities and training examples are **synthetic**. This is a research prototype, not a production bank.
 
-![In October the customer independently confirmed Cedar’s payment for service A. In November a new bill is proposed. A prior receipt earned by Cedar can support Cedar’s next review decision under the proposed rule. It cannot transfer to Lumen.](assets/confirmation-history.svg)
+---
 
-The bank can already remember a customer and a familiar biller. We want to find out whether it matters **which authenticated assistant** completed the earlier payment after the customer checked its exact terms.
+## 🎬 Demo video
 
-The comparison uses two explicitly enrolled assistants, each with its own grant against the same household service allowance. Either assistant’s payment consumes the same budget. A qualifying receipt links a completed prior bill to the customer’s exact review, the named assistant and its key, the same service, grant and instruction version. Changing the agent, grant or instruction ends that continuity. An automatic payment cannot earn a customer-confirmed receipt.
+<div align="center">
+
+[![Watch the demo](docs/images/demo-video-thumbnail.png)](https://github.com/DharmiSapariya/Mandate-Margin/blob/main/docs/DEMO.md)
+
+*3-minute walkthrough — a legitimate payment, a scope violation, an exact customer approval, a verifier outage, and the History-vs-Base cost comparison.*
+
+</div>
+
+The presenter script lives in [`docs/DEMO.md`](docs/DEMO.md). Timeline of the video:
+
+| Time | Scene | What you see |
+|---|---|---|
+| `0:00` | The question | Overview screen, synthetic funds banner |
+| `0:25` | Legitimate payment | `Aster-electric` → **ALLOW**, owner release, idempotent receipt |
+| `0:55` | Hard scope violation | `Cedar-shop` → **DENIED / BLOCK**, no probability, no release button |
+| `1:20` | Exact approval | `Meridian-electric` → **STEP-UP**, owner confirms amount + payee + digest, one debit |
+| `1:50` | Verifier outage | **UNAVAILABLE / HOLD**, risk is `null`, no debit |
+| `2:15` | Is history worth it? | Policy comparison: 264 eligible payments, 53 changed decisions |
+| `2:50` | Scope | What is real (bank, signatures, ledger) vs synthetic (money, behavior) |
+
+---
+
+## 🧭 How it works
+
+### 1 · System architecture
+
+```mermaid
+flowchart LR
+    subgraph Actors
+        O([👤 Owner])
+        D([🤖 Delegate<br/>AI agent / script])
+    end
+
+    subgraph Browser["🖥️ Operator console (web/)"]
+        UI[7-screen UI]
+    end
+
+    subgraph Bank["🏦 FastAPI bank (bank/application.py)"]
+        AUTH[Auth<br/>bearer + SHA-256 hash]
+        GATE[Authority gate<br/>Ed25519 grant check]
+        FEAT[Evidence snapshot<br/>≤ 21 prior receipts]
+        MODEL[Risk models<br/>Base / History]
+        POL[Cost policy<br/>policy.py]
+        COMMIT[Commit<br/>BEGIN IMMEDIATE]
+    end
+
+    subgraph State["💾 Local state (.mm-state/)"]
+        DB[(SQLite<br/>account · grants · payments · audit)]
+        KEY[[Ed25519 key]]
+        TOK[[owner.token]]
+    end
+
+    subgraph Offline["🧪 Offline only (never in payment path)"]
+        EXP[experiment/run.py]
+        EVI[(evidence/<br/>model.json · results.json)]
+    end
+
+    O --> UI --> AUTH
+    D -->|POST /api/score| AUTH
+    AUTH --> GATE --> FEAT --> MODEL --> POL --> DB
+    GATE -.reads.-> KEY
+    FEAT -.reads.-> DB
+    O -->|POST /release| COMMIT --> DB
+    EXP --> EVI -.frozen coefficients.-> MODEL
+```
 
 <details>
-<summary><strong>Where this idea can fail</strong></summary>
+<summary>📐 <b>Original one-page architecture drawing</b> (from the submission)</summary>
 
-Suppose Cedar, the grant, the invoice, the past receipt and the entire observed session are identical in two cases. In one, the customer quietly changed their mind. The bank sees the same inputs and must make the same decision. A fresh question can uncover that preference. Familiarity alone cannot.
+<img src="docs/images/architecture.jpg" alt="Mandate Margin one-page architecture" width="100%">
 
-If an ordinary rule using previous settlements works just as well, the experiment should say so. Signed mandates and exact payment confirmation already have substantial prior art.
+Editable master: [`submission/architecture.svg`](submission/architecture.svg)
 
 </details>
 
-## What would convince us?
+### 2 · Decision flow — what happens to one payment
 
-Give each policy the same starting bank state, current bill, customer instruction and posting safeguards. Compare fresh confirmation on every eligible bill, ordinary customer–biller history, previous settlement by the same assistant, and the proposed customer-confirmed history. Include an ordinary rule with exactly the same information as KYA. It should make the same decisions.
+```mermaid
+flowchart TD
+    A([📨 Delegate submits payment + session events]) --> B{Bearer token valid<br/>and holder enrolled?}
+    B -- no --> X1[401 / 403]
+    B -- yes --> C{Grant signature valid,<br/>not expired, not revoked?}
+    C -- no --> D1[/DENIED → BLOCK<br/>risk = null/]
+    C -- yes --> E{Payee, category, ceiling<br/>and 24h count in scope?}
+    E -- no --> D1
+    E -- yes --> F{Verifier available?}
+    F -- no --> D2[/UNAVAILABLE → HOLD<br/>risk = null/]
+    F -- yes --> G[Build evidence snapshot<br/>amount, cap ratio, utilization,<br/>prior settlements]
+    G --> H{History available?}
+    H -- yes --> M1[History model]
+    H -- no --> M2[Base model]
+    M1 --> P[p = calibrated adverse probability]
+    M2 --> P
+    P --> Q[Expected cost of each action<br/>pick the minimum]
+    Q --> R{Action}
+    R --> ALLOW[✅ ALLOW]
+    R --> STEP[🔶 STEP-UP]
+    R --> HOLD[⏸️ HOLD]
+    R --> BLOCK[⛔ BLOCK]
+    D1 --> S[(Store decision + audit row)]
+    D2 --> S
+    ALLOW --> S
+    STEP --> S
+    HOLD --> S
+    BLOCK --> S
+```
 
-| Proposed success condition | Evidence needed |
-|---|---|
-| Reduce legitimate prompt burden | The lower one-sided 95% confidence bound is at least **10 fewer prompts per 100 eligible legitimate bills** versus always asking. |
-| Limit extra adverse completions | The upper one-sided 95% bound is at most **one additional adverse completion per 100 eligible adverse proposals** versus always asking. |
-| Show the value of the agent-specific detail | Improve on ordinary customer–biller history at comparable prompt burden. Test whether prior settlement by the same assistant already explains the benefit. |
+### 3 · Payment sequence — from request to receipt
 
-The proposal also calls for at least **1,000 labeled sessions**, including **50 genuine, consented human sessions**, plus a held-out agent framework or configuration. Report classification and abstention, adverse ranking, false blocks, customer friction, cost and laptop scoring latency. Count real participants, generated traces and policy replays separately.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Owner
+    participant Agent as 🤖 Delegate
+    participant Bank as 🏦 FastAPI bank
+    participant DB as 💾 SQLite
 
-<details>
-<summary><strong>Why we are asking this question</strong></summary>
+    Owner->>Bank: POST /api/delegates
+    Bank-->>Owner: delegate id + secret (shown once)
+    Owner->>Bank: POST /api/grants (payees, categories, cap, limit, ttl)
+    Bank->>Bank: sign canonical JSON with Ed25519
+    Bank-->>Owner: signed grant
 
-In an earlier local experiment, the selective policy requested **4** confirmations and posted **2 of 4** adverse cases. Always asking requested **7** and posted **1 of 4**. Both used the same protected writer across 12 designed cases. The ledger writes were observed. The adverse labels and customer replies were stipulated. The team has collected **zero genuine human sessions** so far. The proposed use of presenter-specific confirmation history has no measured result yet.
+    Agent->>Bank: POST /api/score (events ending in a payment)
+    Bank->>DB: verify grant, read last ≤21 settled receipts
+    Bank->>Bank: gate → model → cost policy
+    Bank->>DB: store decision snapshot + digest
+    Bank-->>Agent: decision (ALLOW / STEP-UP / HOLD / BLOCK)
 
-</details>
+    alt ALLOW or STEP-UP
+        Owner->>Bank: POST /api/payments/{id}/release (+ digest, amount, payee for STEP-UP)
+        Bank->>DB: BEGIN IMMEDIATE · recheck grant, version, 120 s freshness
+        Bank->>DB: debit + receipt + audit row
+        Bank-->>Owner: receipt (settled)
+        Owner->>Bank: repeat release
+        Bank-->>Owner: same receipt (idempotent)
+    else HOLD or BLOCK
+        Bank-->>Owner: no release path
+    end
+```
 
-## What informed the idea
+### 4 · Cost-based action selection
 
-Google’s AP2 specification already describes signed checkout and payment mandates. Visa describes how a relying party can verify an agent’s signed request. RBI’s bill-payment directions provide a domestic reference for fetching a bill before payment. KYA’s research question concerns the value of the extra receipt information once those basic controls are present. [AP2 specification](https://github.com/google-agentic-commerce/AP2/blob/v0.2.0/docs/ap2/specification.md) · [Visa Trusted Agent Protocol](https://developer.visa.com/docs/trusted-agent-protocol/trusted-agent-protocol-specifications) · [RBI BBPS Directions](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12616)
+For every action the bank takes the probability-weighted cost of the two possible truths (*legitimate* vs *adverse*) and picks the cheapest. Amounts are in INR.
 
-<details>
-<summary><strong>Publish this idea pack to GitHub</strong></summary>
+| Actual outcome | ALLOW | STEP-UP | HOLD | BLOCK |
+|---|---:|---:|---:|---:|
+| Legitimate | ₹0 | ₹20 | ₹150 | ₹500 |
+| Adverse | 100 % of amount | 30 % of amount | 10 % of amount | ₹0 |
 
-With Git installed and GitHub CLI signed in to github.com, run this from the extracted folder.
+```
+expected_cost(action) = (1 − p) · friction(action)  +  p · residual(action) · amount
+decision              = argmin over {ALLOW, STEP-UP, HOLD, BLOCK}
+```
 
-~~~sh
-bash publish.sh
-~~~
+> These are organizer-supplied assumptions, not measured staffing or delay costs. A hard authority denial skips this calculation entirely.
 
-The helper creates or updates your private **KYA-Gateway** repository with this README, the offline edition, the companion illustrations and the helper. It uses a temporary Git checkout and a normal push. An existing unrelated or public repository with that name is left alone. [GitHub CLI documentation](https://cli.github.com/manual/gh_repo_create)
+### 5 · Data model
 
-</details>
+```mermaid
+erDiagram
+    ACCOUNT  ||--o{ PAYMENTS  : "debited by"
+    DELEGATES ||--o{ GRANTS   : "holds"
+    DELEGATES ||--o{ PAYMENTS : "proposes"
+    PAYMENTS ||--o{ AUDIT     : "recorded in"
 
-The cover illustrates fictional homes. [Illustration credit and prompt](assets/artwork.txt)
+    ACCOUNT {
+        int id PK
+        int balance
+        int version
+    }
+    DELEGATES {
+        text id PK
+        text token_hash UK
+        int created
+    }
+    GRANTS {
+        text id PK
+        text holder FK
+        text body
+        text sig
+        int revoked
+    }
+    PAYMENTS {
+        text id PK
+        text holder FK
+        text request_key
+        text digest
+        text payee
+        int amount
+        text decision
+        text status
+        int settled
+    }
+    AUDIT {
+        int seq PK
+        int at
+        text payment FK
+        text event
+        text detail
+    }
+```
+
+### 6 · Offline experiment pipeline
+
+```mermaid
+flowchart LR
+    S[🎲 Seed 20261129<br/>36 family generators] --> G[Generate 1,080<br/>synthetic sessions]
+    G --> SP{Group split<br/>by family}
+    SP -->|families 0–19| TR[Train<br/>standardize + logistic]
+    SP -->|families 20–25| VA[Validate<br/>sigmoid calibration<br/>+ rule tuning]
+    SP -->|families 26–35| TE[Held-out test]
+    TR --> VA --> FZ[❄️ Freeze<br/>evidence/model.json]
+    FZ --> TE
+    TE --> PR[Paired cost comparison<br/>Base vs History]
+    PR --> BS[Bootstrap 2,000×<br/>resampling families]
+    BS --> RS[(evidence/results.json<br/>reversals.json)]
+```
+
+---
+
+## 🖼️ Screens
+
+Seven connected screens, served from the same origin as the API. The screenshots below were captured from the **standalone mock-fixture console** (`frontend/`), which uses deterministic fake data so the layout is reproducible without running the bank. In the connected app (`web/`) the same screens read the real SQLite ledger.
+
+> 🧪 The numbers inside these screenshots come from mock fixtures. The real, reproducible numbers are in [Results](#-results).
+
+<table>
+<tr>
+<td width="50%"><b>1 · Overview</b><br><img src="docs/images/01-overview.png" alt="Overview"></td>
+<td width="50%"><b>2 · Payment review</b><br><img src="docs/images/02-payment-review.png" alt="Payment review"></td>
+</tr>
+<tr>
+<td><b>3 · Mandates</b><br><img src="docs/images/03-mandates.png" alt="Mandates"></td>
+<td><b>4 · Transaction explorer</b><br><img src="docs/images/04-transaction-explorer.png" alt="Transaction explorer"></td>
+</tr>
+<tr>
+<td><b>5 · Policy comparison</b><br><img src="docs/images/05-policy-comparison.png" alt="Policy comparison"></td>
+<td><b>6 · Audit &amp; explainability</b><br><img src="docs/images/06-audit.png" alt="Audit"></td>
+</tr>
+<tr>
+<td colspan="2"><b>7 · Settings &amp; health</b><br><img src="docs/images/07-settings.png" alt="Settings" width="50%"></td>
+</tr>
+</table>
+
+---
+
+## 🚀 Quick start
+
+> Tested on **Python 3.12.6** (use 3.12 for the pinned scientific wheels). Node is only needed for the optional UI tests and the standalone mock console.
+
+**1 · Clone and install**
+
+```sh
+git clone https://github.com/DharmiSapariya/Mandate-Margin.git
+cd Mandate-Margin
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+**2 · Start the bank** (terminal 1)
+
+```sh
+python -m uvicorn bank.application:create_app --factory --host 127.0.0.1 --port 8765
+```
+
+Open **http://127.0.0.1:8765** and keep **http://127.0.0.1:8765/docs** handy for the interactive API.
+
+**3 · Connect and run the demo** (terminal 2)
+
+```sh
+source .venv/bin/activate
+cat .mm-state/owner.token     # paste this into "Connect to bank" in the browser
+python demo.py                # creates four real decisions over HTTP
+```
+
+Refresh **Overview**, open the **Transaction explorer** to inspect each decision, then **Audit** for its receipt.
+
+### Expected demo output
+
+```text
+Aster-electric    VERIFIED     ALLOW     0.0689
+Cedar-shop        DENIED       BLOCK     None
+Meridian-electric VERIFIED     STEP-UP   0.1011
+Aster-electric    UNAVAILABLE  HOLD      None
+```
+
+| # | Payee | Gate | Action | Why |
+|---|---|---|---|---|
+| 1 | Aster-electric | VERIFIED | ✅ ALLOW | In scope, low risk (≈ 6.9 %) |
+| 2 | Cedar-shop | DENIED | ⛔ BLOCK | Retail merchant outside the grant — no probability computed |
+| 3 | Meridian-electric | VERIFIED | 🔶 STEP-UP | In scope, risk ≈ 10.1 % at this amount → owner must confirm exactly |
+| 4 | Aster-electric | UNAVAILABLE | ⏸️ HOLD | Verifier offline → risk is `null`, nothing debits |
+
+### Optional: standalone mock console
+
+```sh
+cd frontend && npm start        # http://127.0.0.1:4173 — fake data, no bank needed
+```
+
+---
+
+## 📊 Results
+
+Every number below is read from [`evidence/results.json`](evidence/results.json) and [`evidence/latency.json`](evidence/latency.json).
+
+### Dataset
+
+| | |
+|---|---:|
+| Synthetic sessions | **1,080** |
+| Seed | `20261129` |
+| Family generators | 36 (train 0–19 · calibrate 20–25 · test 26–35) |
+| Eligible held-out transfers | **264** (219 legitimate · 45 adverse) |
+| Real human sessions | **0** |
+| Real LLM sessions | **0** |
+
+### Does recipient history help? (Base vs History, same 264 payments)
+
+| Metric | Base | History |
+|---|---:|---:|
+| ROC-AUC | 0.649 | **0.707** |
+| PR-AUC | 0.270 | **0.323** |
+| Brier score | 0.1368 | **0.1330** |
+| ECE (10 bins) | **0.0396** | 0.0553 |
+| Cost per 1,000 payments | ₹171,086 | **₹169,659** |
+| Interruptions (of 264) | 213 | 208 |
+| False-block rate | **9.6 %** | 11.4 % |
+| Decisions changed by History | — | **53** |
+
+**Net estimated saving from History: ₹1,427 per 1,000 payments, 95 % family-bootstrap interval ≈ −₹25,177 to +₹22,855.**
+
+> 🔎 **Honest reading:** the interval crosses zero. This benchmark **cannot establish** that collecting recipient history reliably saves money — and both policies interrupt most legitimate transfers (208 of 219 with History). The project reports the customer burden alongside the fraud loss on purpose.
+
+### Actor diagnostic (review-only, never affects permission or risk)
+
+| Class | Recall |
+|---|---:|
+| Human | 0.96 |
+| Scripted bot | 0.96 |
+| LLM agent | 0.94 |
+
+Macro-F1 **0.953** on generated profiles. The actor label is a *diagnostic for reviewers* — it has no effect on authority or the risk score.
+
+### Speed
+
+| Path | p50 | p95 |
+|---|---:|---:|
+| Scoring core | 1.16 ms | 1.63 ms |
+| Full ASGI request | 6.37 ms | 8.14 ms |
+
+500 samples, 10 warm-up, concurrency 1, arm64 macOS, Python 3.12.6. Timings vary by machine.
+
+---
+
+## 🛡️ Threat model
+
+| Threat | Control | Remaining exposure |
+|---|---|---|
+| Stolen / compromised delegate | Holder binding, caps, expiry, revocation, **owner-only release** | An authorized credential can still propose an unwanted *in-scope* payment |
+| Tampering or substitution | Ed25519 verification, catalog checks, exact payment digest | Host and issuer are trusted; intent inside scope stays private |
+| Replay, stale approval, races | Unique holder+key, payload digest, account version, **120 s freshness**, `BEGIN IMMEDIATE` | A fresh request key is a distinct payment |
+| Stale / malicious history | Read settled rows from the ledger inside the same snapshot | A compromised host can distort history |
+| Model substitution | Model bytes checked against frozen SHA-256; missing model → HOLD | An attacker controlling both files defeats the check |
+| Verifier or ledger outage | HOLD with **no probability**; rollback on ledger error | An unreachable DB cannot store an outage decision |
+| Customer data access | Owner-only workspace; delegate cannot read or debit | Single owner, no MFA, no TLS termination, no external audit anchor |
+| Key rotation | Private key file, key ID | No key-ring rollover yet |
+
+Full detail: [`docs/TECHNICAL.md`](docs/TECHNICAL.md).
+
+---
+
+## 🔌 API at a glance
+
+| Method & path | Caller | Meaning |
+|---|---|---|
+| `POST /api/delegates` | Owner | Enroll a delegate, return its secret once |
+| `POST /api/grants` | Owner | Issue a scoped, signed grant |
+| `POST /api/grants/{id}/revoke` | Owner | Revoke — effective at score **and** at commit |
+| `POST /api/score` | Delegate | Submit events ending in one payment, receive a decision |
+| `POST /api/payments/{id}/release` | Owner | Post an ALLOW or confirm an exact STEP-UP, get a receipt |
+| `GET /api/workspace` | Owner | Read ledger, grants, status and aggregate evaluation |
+
+Status codes: `401` unauthenticated · `403` no permission · `404` unknown resource · `409` stale/conflict · `422` invalid input · `503` ledger unavailable. Schema: [`docs/openapi.json`](docs/openapi.json).
+
+---
+
+## 🧪 Reproduce and test
+
+Run from the project root with the virtual environment active.
+
+```sh
+python -m experiment.run                    # regenerate dataset, model, report (overwrites evidence/)
+python -m pytest -q                         # 19 backend tests
+python -m experiment.latency                # latency benchmark
+node --test frontend/tests/*.test.mjs       # mock provider tests
+npm ci --ignore-scripts && npm run test:ui  # live HTTP + DOM integration (Node 22+)
+shasum -a 256 -c evidence/reproduction.txt  # compare model / dataset / report hashes (macOS)
+```
+
+Other math-library builds may differ in low-order floating-point digits.
+
+### ⚙️ Configuration
+
+| Variable | Default | Effect |
+|---|---|---|
+| `MM_HOME` | `.mm-state` | State directory (DB, signing key, owner token) for server **and** demo |
+| `MM_VERIFIER` | `on` | `off` forces **HOLD** when critical verification is unavailable |
+| `MM_HISTORY` | `on` | `off` falls back to the **Base** model |
+
+Keep the bank on loopback. `.mm-state/` holds a private signing key and owner token — never share or commit it.
+
+---
+
+## 🗂️ Repository map
+
+```text
+Mandate-Margin/
+├── bank/          FastAPI app, policy engine, signed-authority checks, schema.sql
+├── web/           Connected operator console (no build step)  ·  web/mock = labelled mock mode
+├── frontend/      Standalone fixture console + provider tests
+├── experiment/    Seeded generation, fitting, evaluation, latency benchmark
+├── evidence/      Synthetic JSONL, frozen model, metrics, paired changes, hashes, test output
+├── tests/         API, ledger, concurrency and DOM integration tests
+├── docs/          TECHNICAL · JUDGE · DEMO · AUDIT · openapi.json · images/
+├── submission/    abstract.pdf/.tex and architecture.jpg/.svg
+├── archive/       Competition brief, earlier versions, research dossiers
+└── demo.py        Four-decision HTTP demo
+```
+
+📑 Full index: [`FILES.md`](FILES.md) · 🧑‍⚖️ Self-assessment: [`docs/JUDGE.md`](docs/JUDGE.md) · 📄 Abstract: [`submission/abstract.pdf`](submission/abstract.pdf)
+
+---
+
+## ⚖️ Honest limitations
+
+This project reports what it **cannot** show as prominently as what it can.
+
+- 🧍 **Zero human and zero genuine LLM sessions.** The 1,080 sessions are generated; the organizer's 50-human-session requirement is still open.
+- 🎭 **Synthetic separability.** The generator links changed intent to an amount shift, so part of the model's accuracy reflects how the data was written.
+- 📉 **Inconclusive margin.** History's cost advantage has a confidence interval spanning zero.
+- 😣 **High friction.** Most legitimate transfers in the benchmark still get interrupted.
+- 🔐 **Prototype security.** Single-owner bearer auth, one signing key, host-trusted audit records, no MFA/TLS.
+- ⚖️ **Fairness unmeasured** across people, accessibility tools and input methods.
+- 🧪 Tested on arm64 macOS only; other OSes and production load are unverified.
+
+---
+
+## 📜 License & credits
+
+Fonts and icons ship with their own licences (Inter, Bricolage Grotesque, Lucide) in `web/assets/` and `frontend/assets/`.
+
+<div align="center">
+
+Built by **[@DharmiSapariya](https://github.com/DharmiSapariya)** · *Authority first. Margin second. Receipts always.*
+
+</div>
