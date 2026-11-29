@@ -9,14 +9,19 @@
 [![SQLite](https://img.shields.io/badge/SQLite-ledger-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Ed25519](https://img.shields.io/badge/Signatures-Ed25519-b8212f)](https://ed25519.cr.yp.to/)
 [![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Hackathon](https://img.shields.io/badge/Perfios%20%C3%97%20IIT%20Bombay-Techfest%202026-0b3d91)](#-hackathon--problem-statement)
 [![Tests](https://img.shields.io/badge/backend%20tests-19%20passed-2e9e7e)](evidence/backend-tests.txt)
-[![Funds](https://img.shields.io/badge/funds-100%25%20synthetic-orange)](#-honest-limitations)
+[![Funds](https://img.shields.io/badge/funds-100%25%20synthetic-orange)](#honest-limitations)
 
-<a href="#-demo-video">
-  <img src="docs/images/demo-video-thumbnail.png" alt="Mandate Margin console — click for the demo video" width="860">
-</a>
+<sub>🏆 Built for the **Perfios × IIT Bombay Techfest — Agentic AI in BFSI Hackathon 2026**<br>Theme 2 · Fraud Detection &amp; Prevention · **Problem 2: Know Your Agent (KYA)**</sub>
 
-**[▶ Watch the demo](#-demo-video)** · **[🚀 Quick start](#-quick-start)** · **[🧭 How it works](#-how-it-works)** · **[📊 Results](#-results)** · **[🛡️ Threat model](#-threat-model)**
+<br>
+
+<img src="docs/images/01-overview.png" alt="Mandate Margin operator console" width="860">
+
+<br>
+
+**[🏆 Hackathon](#-hackathon--problem-statement)** · **[🚀 Quick start](#-quick-start)** · **[🧭 How it works](#-how-it-works)** · **[📊 Results](#-results)** · **[🛡️ Threat model](#-threat-model)**
 
 </div>
 
@@ -36,6 +41,70 @@ Mandate Margin is a **single-customer local bank** built to answer that. It comb
 The rule that holds everything together: **a model can never override authority.** A hard denial fixes `BLOCK` *before* any cost calculation, and the release endpoint re-verifies the grant at commit time.
 
 > ⚠️ All funds, identities and training examples are **synthetic**. This is a research prototype, not a production bank.
+
+---
+
+## 🏆 Hackathon & problem statement
+
+**Event:** Agentic AI in BFSI Hackathon 2026 — presented by **Perfios** at **Techfest, IIT Bombay** (theme: *AI Native Applications for BFSI*).
+**Domain chosen:** Theme 2 — **Fraud Detection & Prevention**.
+**Problem statement chosen:** **Problem 2 — Know Your Agent (KYA): Real-Time Detection and Trust Scoring for AI Agents in Banking.**
+
+### The problem in brief
+
+AI agents now browse, decide and pay on behalf of customers. Bank fraud controls were built for humans (typing cadence, device, navigation) and classic bots (scripts, credential stuffing). Agents sit in between: they can be legitimate, compromised, hijacked by prompt injection, or built for fraud at scale. For a stream of banking interactions the system must:
+
+1. **Detect** whether a non-human agent is involved
+2. **Score** how safe it is to let the action proceed — an explainable **Agent Trust Score**
+3. **Recommend** a real-time action: **allow · step-up · hold · block**
+
+### Track we went deep on
+
+| Track in the brief | Our focus |
+|---|---|
+| **Agent trust scoring** — delegation validity, mandate scope (amount, merchant, frequency), consistency with the principal's history | ✅ **Primary track.** Ed25519-signed mandates, scope gate, history-aware risk model |
+| Agent detection — human vs scripted bot vs LLM agent | 🟡 Baseline diagnostic only (review label, never affects permission) |
+| Agentic fraud typologies | 🟡 Misdirected / prompt-injected payee within and outside mandate scope; other typologies not attempted |
+
+### Brief → repository mapping
+
+| Requirement in the brief | Where it lives here |
+|---|---|
+| Scoring API: event log in → decision out | `POST /api/score` → returns `actor`, `release_safety` (0–100, higher is safer), `action`, ranked `reasons`, `latency_ms` |
+| Agent class (human / scripted bot / LLM agent) | `actor` field — logistic diagnostic on session-event features |
+| Agent Trust Score 0–100 | `release_safety = round(100 × (1 − p))`; `0` with an explicit gate when unassessed |
+| Allow / step-up / hold / block | Cost-minimizing policy in [`bank/policy.py`](bank/policy.py), hard authority gate first |
+| Signed mandate with scope checks (stretch) | Ed25519 grants: holder, payees, categories, per-payment cap, rolling 24h count, expiry, revocation |
+| Default cost matrix | Used unchanged — see [Cost-based action selection](#4--cost-based-action-selection) |
+| Explainability / reason codes | Every decision stores ordered reasons; coverage **100 %** |
+| Privacy | Synthetic or public data only; no real customer data |
+| Reproducibility | Seeded generator, frozen model, hashes, pinned requirements |
+
+### Results summary table (format required by the brief)
+
+| Success metric | Our value | Test set | Baseline |
+|---|---|---|---|
+| Macro-F1, human / bot / LLM agent | **0.953** (recall 0.96 / 0.96 / 0.94) | Held-out families 26–35 | — |
+| Hard mode (human-mimicking agents) | *not attempted* | — | — |
+| ROC-AUC, malicious vs legitimate | **0.707** History · 0.649 Base | 264 eligible held-out transfers | Base model |
+| PR-AUC | **0.323** History · 0.270 Base | 264 eligible held-out transfers | Base model |
+| Expected cost per 1,000 payments | **₹169,659** History · ₹171,086 Base | 264 eligible held-out transfers | ₹1,014,970 allow-all · ₹996,347 new-payee rule · ₹488,438 tuned rules |
+| p50 / p95 scoring latency (budget 100 ms) | **1.16 / 1.63 ms** core · 6.37 / 8.14 ms full ASGI request | 500 samples, laptop-class arm64 | 100 ms budget |
+| Decisions with reason codes | **100 %** | All stored decisions | target 100 % |
+| Unseen agent framework / attack config | *not claimed* — split is family-disjoint, no externally built framework | — | — |
+| ≥ 50 real human sessions | *not met* — 1,080 sessions are generated | — | — |
+
+> The numbers above are read from [`evidence/results.json`](evidence/results.json) and [`evidence/latency.json`](evidence/latency.json). Gaps are listed openly in [Honest limitations](#honest-limitations).
+
+### Competition timeline
+
+| Event | Date |
+|---|---|
+| Round 1 abstract deadline | 30 November |
+| Shortlist announcement | 4 December |
+| Finals at IIT Bombay | 15–18 December 2026 |
+
+Round 1 materials: [`submission/abstract.pdf`](submission/abstract.pdf) and [`submission/architecture.jpg`](submission/architecture.jpg). Organizer brief: [`archive/Competition brief/`](archive/Competition%20brief/Perfios%20problem%20statement.pdf).
 
 ---
 
@@ -476,7 +545,7 @@ Mandate-Margin/
 
 ---
 
-## ⚖️ Honest limitations
+## Honest limitations
 
 This project reports what it **cannot** show as prominently as what it can.
 
